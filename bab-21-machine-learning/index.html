@@ -1,0 +1,2378 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi belajar pemrograman Python.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-python/bab-21-machine-learning/">
+      
+      
+        <link rel="prev" href="../bab-20-regex/04-quantifier-findall-sub-dan-split/">
+      
+      
+        <link rel="next" href="01-ai-ml-dl-ds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Machine Learning - Materi Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#machine-learning" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Materi Python" class="md-header__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Machine Learning
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Materi Python" class="md-nav__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../python-dasar/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../python-dasar-lanjutan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-13-oop/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-Oriented Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-14-functional-programming/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-15-decorators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decorators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-16-error-handling/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-17-generators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-18-modules/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules dan Package
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-19-file-io/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File I/O
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../bab-20-regex/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Machine Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01-ai-ml-dl-ds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI, Machine Learning, Deep Learning & Data Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="02-cara-kerja-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cara Kerja Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="03-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evolusi Pengelolaan Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="04-kategori-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jenis-jenis Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-langkah-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Langkah-Langkah Kerja Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="06-tools-in-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="07-pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eksplor Dataset dengan Pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="08-clean-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Cleaning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="09-data-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="10-ml-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="11-model-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Training, Prediction & Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="12-model-improvement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Improvement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="13-prediksi-data-baru/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prediksi Data Baru
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="14-model-persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="15-implementasi-image-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementasi dengan ImageAI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="16-penutup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Penutup Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="17-evaluasi-model-pipeline-dan-regresi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluasi Model, Pipeline, dan Regresi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pengantar-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pengantar Machine Learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-membutuhkan-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Membutuhkan Machine Learning?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mengapa Membutuhkan Machine Learning?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pemrograman-tradisional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pemrograman Tradisional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keterbatasan-pemrograman-tradisional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keterbatasan Pemrograman Tradisional
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#machine-learning-sebagai-pendekatan-berbasis-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Machine Learning sebagai Pendekatan Berbasis Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perbedaan-pemrograman-tradisional-dan-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbedaan Pemrograman Tradisional dan Machine Learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perbedaan Pemrograman Tradisional dan Machine Learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pemrograman-tradisional_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pemrograman Tradisional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#machine-learning_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Machine Learning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#machine-learning-dalam-kehidupan-sehari-hari" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Machine Learning dalam Kehidupan Sehari-hari
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Machine Learning dalam Kehidupan Sehari-hari">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pengenalan-visual-dan-gambar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pengenalan Visual dan Gambar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natural-language-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Natural Language Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sistem-rekomendasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sistem Rekomendasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prediksi-dan-analisis-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prediksi dan Analisis Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#komponen-penting-dalam-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Komponen Penting dalam Machine Learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Komponen Penting dalam Machine Learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-untuk-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python untuk Machine Learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python untuk Machine Learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#numpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NumPy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pandas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pandas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scikit-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scikit-learn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alur-belajar-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alur Belajar Machine Learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dari-python-ke-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dari Python ke Machine Learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan Pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peta-bab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Peta Bab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sub-bab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sub Bab
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Machine Learning
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="machine-learning">Machine Learning<a class="headerlink" href="#machine-learning" title="Permanent link">&para;</a></h1>
+<h2 id="pengantar-machine-learning">Pengantar Machine Learning<a class="headerlink" href="#pengantar-machine-learning" title="Permanent link">&para;</a></h2>
+<p><strong>Machine Learning</strong> merupakan salah satu bidang dalam kecerdasan buatan (<em>Artificial Intelligence</em>) yang memungkinkan komputer mempelajari pola dari data dan menghasilkan prediksi atau keputusan tanpa harus diberikan aturan secara eksplisit untuk setiap kondisi.</p>
+<p>Dalam pemrograman tradisional, programmer menentukan aturan yang harus diikuti oleh komputer. Sementara itu, pada Machine Learning, programmer menyediakan data dan metode pembelajaran sehingga komputer dapat menemukan pola dari data tersebut.</p>
+<hr />
+<h2 id="mengapa-membutuhkan-machine-learning">Mengapa Membutuhkan Machine Learning?<a class="headerlink" href="#mengapa-membutuhkan-machine-learning" title="Permanent link">&para;</a></h2>
+<p>Untuk memahami Machine Learning, kita dapat membandingkannya dengan pendekatan pemrograman tradisional.</p>
+<h3 id="pemrograman-tradisional">Pemrograman Tradisional<a class="headerlink" href="#pemrograman-tradisional" title="Permanent link">&para;</a></h3>
+<p>Dalam pemrograman tradisional, programmer menentukan aturan secara eksplisit.</p>
+<p>Contohnya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Input"] --&gt; n1["Rules / Aturan"] --&gt; n2["Program"] --&gt; n3["Output"]</code></pre>
+<p>Programmer menentukan bagaimana program harus merespons setiap kondisi.</p>
+<p>Contoh sederhana:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">if</span> <span class="n">nilai</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">status</span> <span class="o">=</span> <span class="s2">"Lulus"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">status</span> <span class="o">=</span> <span class="s2">"Tidak Lulus"</span>
+</span></code></pre></div>
+<p>Komputer menjalankan aturan tersebut sesuai dengan instruksi yang telah diberikan.</p>
+<p>Pendekatan ini sangat efektif ketika masalah memiliki aturan yang jelas dan terstruktur.</p>
+<h3 id="keterbatasan-pemrograman-tradisional">Keterbatasan Pemrograman Tradisional<a class="headerlink" href="#keterbatasan-pemrograman-tradisional" title="Permanent link">&para;</a></h3>
+<p>Masalah muncul ketika kita berhadapan dengan kondisi dunia nyata yang jauh lebih kompleks.</p>
+<p>Misalnya kita ingin membuat program yang dapat mengenali <strong>kucing</strong> dari sebuah gambar.</p>
+<p>Secara teori, kita dapat mencoba membuat banyak aturan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Memiliki bulu?
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Memiliki kumis?
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Memiliki telinga?
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Memiliki mata?
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Memiliki bentuk tertentu?
+</span></code></pre></div>
+<p>Namun, mendefinisikan semua karakteristik tersebut secara eksplisit menjadi sangat sulit.</p>
+<p>Masalahnya semakin kompleks karena:</p>
+<ul>
+<li>Bentuk kucing dapat berbeda.</li>
+<li>Warna kucing dapat berbeda.</li>
+<li>Posisi kucing dapat berbeda.</li>
+<li>Kondisi pencahayaan dapat berbeda.</li>
+<li>Gambar dapat memiliki latar belakang yang berbeda.</li>
+</ul>
+<p>Akan sangat sulit jika semua kemungkinan tersebut harus ditulis menggunakan aturan <code>if/else</code>.</p>
+<hr />
+<h2 id="machine-learning-sebagai-pendekatan-berbasis-data">Machine Learning sebagai Pendekatan Berbasis Data<a class="headerlink" href="#machine-learning-sebagai-pendekatan-berbasis-data" title="Permanent link">&para;</a></h2>
+<p>Machine Learning menggunakan pendekatan yang berbeda.</p>
+<p>Daripada menuliskan semua aturan secara manual, kita memberikan <strong>data</strong> kepada komputer dan membiarkan algoritma mempelajari pola yang terdapat di dalam data tersebut.</p>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data"] --&gt; n1["Algoritma Machine Learning"] --&gt; n2["Proses Pembelajaran"] --&gt; n3["Model"] --&gt; n4["Prediksi"]</code></pre>
+<p>Misalnya kita ingin membuat sistem yang mengenali kucing.</p>
+<p>Kita dapat memberikan banyak contoh gambar yang telah diberi label:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Gambar → Kucing
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Gambar → Kucing
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Gambar → Bukan Kucing
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Gambar → Kucing
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>Gambar → Bukan Kucing
+</span></code></pre></div>
+<p>Model kemudian mempelajari pola dari data tersebut.</p>
+<p>Setelah proses pembelajaran, model dapat digunakan untuk memberikan prediksi terhadap data baru.</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Gambar Baru"] --&gt; n1["Model Machine Learning"] --&gt; n2["Prediksi"] --&gt; n3["Kucing / Bukan Kucing"]</code></pre>
+<p>Dengan pendekatan ini, programmer tidak perlu menuliskan setiap kemungkinan karakteristik kucing secara manual.</p>
+<hr />
+<h2 id="perbedaan-pemrograman-tradisional-dan-machine-learning">Perbedaan Pemrograman Tradisional dan Machine Learning<a class="headerlink" href="#perbedaan-pemrograman-tradisional-dan-machine-learning" title="Permanent link">&para;</a></h2>
+<p>Perbedaan sederhananya dapat digambarkan sebagai berikut.</p>
+<h3 id="pemrograman-tradisional_1">Pemrograman Tradisional<a class="headerlink" href="#pemrograman-tradisional_1" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data + Rules"] --&gt; n1["Program"] --&gt; n2["Output"]</code></pre>
+<p>Programmer menentukan rules yang digunakan program.</p>
+<h3 id="machine-learning_1">Machine Learning<a class="headerlink" href="#machine-learning_1" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data + Jawaban"] --&gt; n1["Algoritma"] --&gt; n2["Model"] --&gt; n3["Prediksi"]</code></pre>
+<p>Model mempelajari pola dari data yang diberikan.</p>
+<hr />
+<h2 id="machine-learning-dalam-kehidupan-sehari-hari">Machine Learning dalam Kehidupan Sehari-hari<a class="headerlink" href="#machine-learning-dalam-kehidupan-sehari-hari" title="Permanent link">&para;</a></h2>
+<p>Machine Learning sudah digunakan dalam berbagai aplikasi yang kita gunakan sehari-hari.</p>
+<p>Teknologi ini memungkinkan komputer melakukan tugas yang sebelumnya sulit dilakukan menggunakan aturan sederhana.</p>
+<p>Beberapa penerapannya antara lain:</p>
+<h3 id="pengenalan-visual-dan-gambar">Pengenalan Visual dan Gambar<a class="headerlink" href="#pengenalan-visual-dan-gambar" title="Permanent link">&para;</a></h3>
+<p>Machine Learning dapat digunakan untuk:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Image Classification
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Object Detection
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Face Detection
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Vehicle Detection
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Computer Vision
+</span></code></pre></div>
+<p>Teknologi seperti ini juga menjadi salah satu komponen penting dalam pengembangan kendaraan otonom.</p>
+<h3 id="natural-language-processing">Natural Language Processing<a class="headerlink" href="#natural-language-processing" title="Permanent link">&para;</a></h3>
+<p>Machine Learning juga digunakan untuk memproses bahasa manusia.</p>
+<p>Contohnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Penerjemah bahasa
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Analisis teks
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Pengenalan bahasa
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Pemrosesan dokumen
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Chatbot
+</span></code></pre></div>
+<p>Bidang yang berkaitan dengan pemrosesan bahasa manusia dikenal sebagai <strong>Natural Language Processing (NLP)</strong>.</p>
+<h3 id="sistem-rekomendasi">Sistem Rekomendasi<a class="headerlink" href="#sistem-rekomendasi" title="Permanent link">&para;</a></h3>
+<p>Machine Learning dapat mempelajari pola perilaku pengguna untuk memberikan rekomendasi.</p>
+<p>Contohnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Rekomendasi film
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Rekomendasi musik
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Rekomendasi produk
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Rekomendasi konten
+</span></code></pre></div>
+<p>Platform streaming dan e-commerce merupakan contoh layanan yang dapat memanfaatkan sistem rekomendasi.</p>
+<h3 id="prediksi-dan-analisis-data">Prediksi dan Analisis Data<a class="headerlink" href="#prediksi-dan-analisis-data" title="Permanent link">&para;</a></h3>
+<p>Machine Learning juga dapat digunakan untuk melakukan prediksi berdasarkan data historis.</p>
+<p>Contohnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Prediksi harga
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Deteksi fraud
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Analisis tren
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Prediksi permintaan
+</span></code></pre></div>
+<p>Tujuan akhirnya adalah menemukan pola yang dapat membantu proses pengambilan keputusan.</p>
+<hr />
+<h2 id="komponen-penting-dalam-machine-learning">Komponen Penting dalam Machine Learning<a class="headerlink" href="#komponen-penting-dalam-machine-learning" title="Permanent link">&para;</a></h2>
+<p>Ketika mulai mempelajari Machine Learning, kita akan sering bertemu dengan beberapa konsep utama.</p>
+<p>Secara umum, prosesnya dapat digambarkan:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data"] --&gt; n1["Data Processing"] --&gt; n2["Training"] --&gt; n3["Model"] --&gt; n4["Prediction"] --&gt; n5["Evaluation"]</code></pre>
+<p>Setiap tahap memiliki peran yang berbeda dalam membangun sistem Machine Learning.</p>
+<h3 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h3>
+<p>Data merupakan bahan utama yang digunakan dalam proses Machine Learning.</p>
+<p>Data dapat berupa:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Angka
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Teks
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>Gambar
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Audio
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Video
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>Sensor
+</span></code></pre></div>
+<p>Kualitas data sangat berpengaruh terhadap hasil model.</p>
+<h3 id="data-processing">Data Processing<a class="headerlink" href="#data-processing" title="Permanent link">&para;</a></h3>
+<p>Data yang diperoleh biasanya perlu diproses sebelum digunakan.</p>
+<p>Proses tersebut dapat meliputi:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Membersihkan data
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Mengubah format
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Menangani missing value
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Memilih fitur
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Mempersiapkan dataset
+</span></code></pre></div>
+<h3 id="training">Training<a class="headerlink" href="#training" title="Permanent link">&para;</a></h3>
+<p>Pada tahap training, algoritma Machine Learning mempelajari pola dari data.</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Training Data"] --&gt; n1["Algorithm"] --&gt; n2["Learning Process"] --&gt; n3["Model"]</code></pre>
+<h3 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h3>
+<p>Model merupakan hasil dari proses pembelajaran.</p>
+<p>Model dapat digunakan untuk menghasilkan prediksi berdasarkan data baru.</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data Baru"] --&gt; n1["Model"] --&gt; n2["Prediction"]</code></pre>
+<h3 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h3>
+<p>Model perlu dievaluasi untuk mengetahui seberapa baik performanya.</p>
+<p>Evaluasi membantu kita memahami apakah model telah menghasilkan prediksi yang sesuai.</p>
+<hr />
+<h2 id="python-untuk-machine-learning">Python untuk Machine Learning<a class="headerlink" href="#python-untuk-machine-learning" title="Permanent link">&para;</a></h2>
+<p>Python merupakan salah satu bahasa pemrograman yang banyak digunakan dalam bidang Machine Learning karena memiliki ekosistem library yang luas.</p>
+<p>Beberapa library yang akan sering ditemukan dalam pembelajaran Machine Learning menggunakan Python adalah:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>NumPy
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Pandas
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>scikit-learn
+</span></code></pre></div>
+<p>Masing-masing memiliki peran yang berbeda.</p>
+<h3 id="numpy">NumPy<a class="headerlink" href="#numpy" title="Permanent link">&para;</a></h3>
+<p><strong>NumPy</strong> banyak digunakan untuk operasi numerik dan manipulasi data berbentuk array.</p>
+<p>Contohnya digunakan untuk:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Array
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Operasi matematika
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Komputasi numerik
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Linear algebra
+</span></code></pre></div>
+<h3 id="pandas">Pandas<a class="headerlink" href="#pandas" title="Permanent link">&para;</a></h3>
+<p><strong>Pandas</strong> banyak digunakan untuk mengolah dan menganalisis data.</p>
+<p>Contohnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Membaca dataset
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Membersihkan data
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Filtering data
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Transformasi data
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>Analisis data
+</span></code></pre></div>
+<h3 id="scikit-learn">scikit-learn<a class="headerlink" href="#scikit-learn" title="Permanent link">&para;</a></h3>
+<p><strong>scikit-learn</strong> menyediakan berbagai algoritma dan tools untuk Machine Learning.</p>
+<p>Library ini dapat digunakan untuk berbagai kebutuhan seperti:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Classification
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Regression
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>Clustering
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>Preprocessing
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>Model Evaluation
+</span></code></pre></div>
+<hr />
+<h2 id="alur-belajar-machine-learning">Alur Belajar Machine Learning<a class="headerlink" href="#alur-belajar-machine-learning" title="Permanent link">&para;</a></h2>
+<p>Pembelajaran Machine Learning sebaiknya dilakukan secara bertahap.</p>
+<p>Secara umum:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Python"] --&gt; n1["NumPy"] --&gt; n2["Pandas"] --&gt; n3["Data Processing"] --&gt; n4["Data Visualization"] --&gt; n5["Machine Learning"] --&gt; n6["Model Training"] --&gt; n7["Model Evaluation"] --&gt; n8["Project"]</code></pre>
+<p>Karena kita sudah mempelajari dasar Python, OOP, functional programming, decorator, error handling, generator, module, package, virtual environment, dan beberapa Standard Library, kita sudah memiliki fondasi Python yang cukup untuk mulai masuk ke bidang pengolahan data dan Machine Learning.</p>
+<hr />
+<h2 id="dari-python-ke-machine-learning">Dari Python ke Machine Learning<a class="headerlink" href="#dari-python-ke-machine-learning" title="Permanent link">&para;</a></h2>
+<p>Python yang telah dipelajari sebelumnya akan menjadi dasar untuk tahap berikutnya.</p>
+<p>Contohnya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Python Fundamental"] --&gt; n1["Data Structures"] --&gt; n2["Functions"] --&gt; n3["OOP"] --&gt; n4["Modules &amp; Packages"] --&gt; n5["Virtual Environment"] --&gt; n6["NumPy"] --&gt; n7["Pandas"] --&gt; n8["Data Analysis"] --&gt; n9["Machine Learning"]</code></pre>
+<p>Dengan demikian, pembelajaran Machine Learning bukan berarti meninggalkan materi Python sebelumnya.</p>
+<p>Sebaliknya, konsep Python tersebut akan digunakan untuk membangun program pengolahan data dan model Machine Learning.</p>
+<hr />
+<h2 id="tujuan-pembelajaran">Tujuan Pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Pada tahap awal Machine Learning, fokus pembelajaran bukan langsung membuat model yang kompleks.</p>
+<p>Hal yang lebih penting adalah memahami konsep dasar:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Apa itu Machine Learning?"] --&gt; n1["Bagaimana komputer belajar dari data?"] --&gt; n2["Bagaimana data dipersiapkan?"] --&gt; n3["Bagaimana model dilatih?"] --&gt; n4["Bagaimana model menghasilkan prediksi?"] --&gt; n5["Bagaimana performa model dievaluasi?"]</code></pre>
+<p>Setelah memahami konsep tersebut, kita dapat mulai mempelajari algoritma Machine Learning secara lebih mendalam.</p>
+<hr />
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<p>Machine Learning memungkinkan komputer mempelajari pola dari data tanpa programmer harus menentukan seluruh aturan secara eksplisit.</p>
+<p>Perbandingan sederhananya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Pemrograman Tradisional&lt;br/&gt;Rules"] --&gt; n1["Program"] --&gt; n2["Output"]</code></pre>
+<p>Sedangkan:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Machine Learning&lt;br/&gt;Data"] --&gt; n1["Algorithm"] --&gt; n2["Model"] --&gt; n3["Prediction"]</code></pre>
+<p>Machine Learning dapat diterapkan pada berbagai bidang, seperti:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Computer Vision
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>NLP
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>Recommendation System
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Prediction
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>Fraud Detection
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>Data Analysis
+</span></code></pre></div>
+<p>Dalam ekosistem Python, beberapa library yang penting untuk mulai dikenal adalah:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>NumPy
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Pandas
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>scikit-learn
+</span></code></pre></div>
+<p>Tahap berikutnya adalah mempelajari bagaimana Python digunakan untuk <strong>mengolah, menganalisis, dan mempersiapkan data</strong> sebelum data tersebut digunakan dalam proses Machine Learning.</p>
+<h2 id="peta-bab">Peta Bab<a class="headerlink" href="#peta-bab" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    n0["Data"] --&gt; n1["Pembersihan"] --&gt; n2["Pelatihan model"] --&gt; n3["Evaluasi"] --&gt; n4["Prediksi"]</code></pre>
+<h2 id="sub-bab">Sub Bab<a class="headerlink" href="#sub-bab" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="01-ai-ml-dl-ds/">AI, Machine Learning, Deep Learning &amp; Data Science</a></li>
+<li><a href="02-cara-kerja-ml/">Cara Kerja Machine Learning</a></li>
+<li><a href="03-data/">Evolusi Pengelolaan Data</a></li>
+<li><a href="04-kategori-ml/">Jenis-jenis Machine Learning</a></li>
+<li><a href="05-langkah-ml/">Langkah-Langkah Kerja Machine Learning</a></li>
+<li><a href="06-tools-in-ml/">Tools Machine Learning</a></li>
+<li><a href="07-pandas/">Eksplor Dataset dengan Pandas</a></li>
+<li><a href="08-clean-data/">Data Cleaning</a></li>
+<li><a href="09-data-visualization/">Data Visualization</a></li>
+<li><a href="10-ml-workflow/">Machine Learning Workflow</a></li>
+<li><a href="11-model-training/">Model Training, Prediction &amp; Evaluation</a></li>
+<li><a href="12-model-improvement/">Model Improvement</a></li>
+<li><a href="13-prediksi-data-baru/">Prediksi Data Baru</a></li>
+<li><a href="14-model-persistence/">Model Persistence</a></li>
+<li><a href="15-implementasi-image-ai/">Implementasi dengan ImageAI</a></li>
+<li><a href="16-penutup/">Penutup Machine Learning</a></li>
+<li><a href="17-evaluasi-model-pipeline-dan-regresi/">Evaluasi Model, Pipeline, dan Regresi</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-20-regex/04-quantifier-findall-sub-dan-split/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quantifier, findall, sub, dan split">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Quantifier, findall, sub, dan split
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="01-ai-ml-dl-ds/" class="md-footer__link md-footer__link--next" aria-label="Next: AI, Machine Learning, Deep Learning &amp; Data Science">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                AI, Machine Learning, Deep Learning & Data Science
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.prune", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../javascripts/mermaid-config.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

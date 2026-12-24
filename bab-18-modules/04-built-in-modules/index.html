@@ -1,0 +1,2525 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi belajar pemrograman Python.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-python/bab-18-modules/04-built-in-modules/">
+      
+      
+        <link rel="prev" href="../03-name/">
+      
+      
+        <link rel="next" href="../05-sys/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Built-in Modules & Standard Library - Materi Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#built-in-modules-standard-library" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi Python" class="md-header__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Built-in Modules & Standard Library
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi Python" class="md-nav__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar-lanjutan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-13-oop/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-Oriented Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-14-functional-programming/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-15-decorators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decorators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-16-error-handling/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-17-generators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules dan Package
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules dan Package
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cara Mengimpor Modul
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-name/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    __name__
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Built-in Modules & Standard Library
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Built-in Modules & Standard Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#apa-itu-built-in-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa Itu Built-in Modules?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-module-vs-standard-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in Module vs Standard Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-menggunakan-module-bawaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Menggunakan Module Bawaan?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cara-menggunakan-module-bawaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cara Menggunakan Module Bawaan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-module-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Module random
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contoh Module random">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#menghasilkan-bilangan-desimal-acak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menghasilkan Bilangan Desimal Acak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menghasilkan-bilangan-bulat-acak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menghasilkan Bilangan Bulat Acak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memilih-data-secara-acak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memilih Data Secara Acak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengacak-isi-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengacak Isi List
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-module-standard-library-lainnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Module Standard Library Lainnya
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contoh Module Standard Library Lainnya">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#math" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        math
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        datetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        os
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pathlib
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tidak-perlu-menghafal-semua-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tidak Perlu Menghafal Semua Module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan help()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan dir()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-vs-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        help() vs dir()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dokumentasi-standard-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dokumentasi Standard Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-library-vs-third-party-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Library vs Third-Party Library
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Standard Library vs Third-Party Library">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standard-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Library
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#third-party-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third-Party Library
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-standard-library-penting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Standard Library Penting?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pola-belajar-yang-disarankan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pola Belajar yang Disarankan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-sys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modul sys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-latihan-tebak-angka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latihan: Tebak Angka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-package-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Package Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-install-external-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menginstal External Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-virtual-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-useful-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Useful Modules Standard Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-menguji-kode-dengan-unittest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menguji Kode dengan unittest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-19-file-io/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File I/O
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-20-regex/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-21-machine-learning/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#apa-itu-built-in-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa Itu Built-in Modules?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-module-vs-standard-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in Module vs Standard Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-menggunakan-module-bawaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Menggunakan Module Bawaan?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cara-menggunakan-module-bawaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cara Menggunakan Module Bawaan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-module-random" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Module random
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contoh Module random">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#menghasilkan-bilangan-desimal-acak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menghasilkan Bilangan Desimal Acak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menghasilkan-bilangan-bulat-acak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menghasilkan Bilangan Bulat Acak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memilih-data-secara-acak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memilih Data Secara Acak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengacak-isi-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengacak Isi List
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-module-standard-library-lainnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Module Standard Library Lainnya
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contoh Module Standard Library Lainnya">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#math" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        math
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        datetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        os
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pathlib
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tidak-perlu-menghafal-semua-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tidak Perlu Menghafal Semua Module
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan help()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan dir()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-vs-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        help() vs dir()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dokumentasi-standard-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dokumentasi Standard Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-library-vs-third-party-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Library vs Third-Party Library
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Standard Library vs Third-Party Library">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standard-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Library
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#third-party-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third-Party Library
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-standard-library-penting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Standard Library Penting?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pola-belajar-yang-disarankan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pola Belajar yang Disarankan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Modules dan Package
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="built-in-modules-standard-library">Built-in Modules &amp; Standard Library<a class="headerlink" href="#built-in-modules-standard-library" title="Permanent link">&para;</a></h1>
+<h2 id="apa-itu-built-in-modules">Apa Itu Built-in Modules?<a class="headerlink" href="#apa-itu-built-in-modules" title="Permanent link">&para;</a></h2>
+<p>Python tidak hanya menyediakan fitur dasar seperti <code>list</code>, <code>dict</code>, function, class, dan control flow. Python juga menyediakan kumpulan module yang dapat langsung digunakan setelah Python diinstal.</p>
+<p>Kumpulan module tersebut dikenal sebagai <strong>Python Standard Library</strong>.</p>
+<p>Standard Library menyediakan berbagai functionality yang umum dibutuhkan dalam pengembangan program sehingga developer tidak perlu membuat semuanya dari awal atau memasang library pihak ketiga.</p>
+<p>Contohnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Python
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  │
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  └── Standard Library
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>       ├── random
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>       ├── math
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>       ├── datetime
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>       ├── os
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>       ├── json
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>       ├── pathlib
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>       └── dan banyak lainnya
+</span></code></pre></div>
+<h2 id="built-in-module-vs-standard-library">Built-in Module vs Standard Library<a class="headerlink" href="#built-in-module-vs-standard-library" title="Permanent link">&para;</a></h2>
+<p>Istilah <strong>built-in module</strong> sering digunakan untuk menyebut module yang tersedia bersama instalasi Python.</p>
+<p>Namun, secara teknis terdapat perbedaan antara <strong>built-in modules</strong> dan <strong>Standard Library</strong>.</p>
+<ul>
+<li><strong>Built-in module</strong> adalah module yang tersedia sebagai bagian dari implementasi Python.</li>
+<li><strong>Standard Library</strong> mencakup kumpulan package dan module standar yang didistribusikan bersama Python.</li>
+</ul>
+<p>Dalam pembelajaran dasar, keduanya sering disebut secara umum sebagai <strong>module bawaan Python</strong> karena developer tidak perlu menginstalnya menggunakan package manager seperti <code>pip</code>.</p>
+<p>Hal yang penting adalah memahami bahwa Python sudah menyediakan banyak functionality yang siap digunakan.</p>
+<h2 id="mengapa-menggunakan-module-bawaan">Mengapa Menggunakan Module Bawaan?<a class="headerlink" href="#mengapa-menggunakan-module-bawaan" title="Permanent link">&para;</a></h2>
+<p>Module bawaan membantu kita menghindari pembuatan functionality yang sebenarnya sudah tersedia.</p>
+<p>Misalnya, daripada membuat sendiri sistem untuk menghasilkan angka acak, kita dapat menggunakan module <code>random</code>.</p>
+<p>Daripada membuat sendiri berbagai operasi matematika, kita dapat menggunakan module <code>math</code>.</p>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Kebutuhan program"] --&gt; n1["Apakah sudah tersedia?"] --&gt; n2["Python Standard Library"] --&gt; n3["Import module"] --&gt; n4["Gunakan functionality"]</code></pre>
+<p>Hal ini membuat proses pengembangan menjadi lebih cepat dan kode dapat memanfaatkan functionality yang sudah tersedia dan teruji.</p>
+<h2 id="cara-menggunakan-module-bawaan">Cara Menggunakan Module Bawaan<a class="headerlink" href="#cara-menggunakan-module-bawaan" title="Permanent link">&para;</a></h2>
+<p>Meskipun module tersebut sudah tersedia setelah Python diinstal, kita tetap perlu melakukan <code>import</code> sebelum menggunakannya.</p>
+<p>Contohnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span></code></pre></div>
+<p>Setelah module diimpor, kita dapat menggunakan function yang disediakan oleh module tersebut.</p>
+<p>Pola dasarnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">nama_module</span>
+</span></code></pre></div>
+<p>Kemudian:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">nama_module</span><span class="o">.</span><span class="n">nama_function</span><span class="p">()</span>
+</span></code></pre></div>
+<h2 id="contoh-module-random">Contoh Module <code>random</code><a class="headerlink" href="#contoh-module-random" title="Permanent link">&para;</a></h2>
+<p>Module <code>random</code> menyediakan berbagai functionality untuk menghasilkan nilai atau memilih data secara acak.</p>
+<p>Import terlebih dahulu:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span></code></pre></div>
+<h3 id="menghasilkan-bilangan-desimal-acak">Menghasilkan Bilangan Desimal Acak<a class="headerlink" href="#menghasilkan-bilangan-desimal-acak" title="Permanent link">&para;</a></h3>
+<p>Function <code>random()</code> dapat digunakan untuk menghasilkan bilangan desimal acak antara <code>0.0</code> dan <code>1.0</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Contoh output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>0.438291734
+</span></code></pre></div>
+<p>Nilainya dapat berbeda setiap kali program dijalankan.</p>
+<h3 id="menghasilkan-bilangan-bulat-acak">Menghasilkan Bilangan Bulat Acak<a class="headerlink" href="#menghasilkan-bilangan-bulat-acak" title="Permanent link">&para;</a></h3>
+<p>Function <code>randint()</code> dapat digunakan untuk menghasilkan bilangan bulat dalam rentang tertentu.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Contoh output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>7
+</span></code></pre></div>
+<p>Nilai yang dihasilkan berada dalam rentang <code>1</code> sampai <code>10</code>.</p>
+<h3 id="memilih-data-secara-acak">Memilih Data Secara Acak<a class="headerlink" href="#memilih-data-secara-acak" title="Permanent link">&para;</a></h3>
+<p>Function <code>choice()</code> dapat digunakan untuk memilih satu elemen secara acak dari sebuah sequence.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">pilihan</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"apel"</span><span class="p">,</span> <span class="s2">"pisang"</span><span class="p">,</span> <span class="s2">"jeruk"</span><span class="p">])</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">pilihan</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Contoh output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pisang
+</span></code></pre></div>
+<p>Setiap eksekusi dapat menghasilkan pilihan yang berbeda.</p>
+<h3 id="mengacak-isi-list">Mengacak Isi List<a class="headerlink" href="#mengacak-isi-list" title="Permanent link">&para;</a></h3>
+<p>Function <code>shuffle()</code> digunakan untuk mengacak urutan elemen pada list.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Contoh output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[3, 1, 5, 2, 4]
+</span></code></pre></div>
+<p><code>shuffle()</code> mengubah urutan elemen pada list yang diberikan.</p>
+<h2 id="contoh-module-standard-library-lainnya">Contoh Module Standard Library Lainnya<a class="headerlink" href="#contoh-module-standard-library-lainnya" title="Permanent link">&para;</a></h2>
+<p>Selain <code>random</code>, Python menyediakan banyak module lain.</p>
+<h3 id="math"><code>math</code><a class="headerlink" href="#math" title="Permanent link">&para;</a></h3>
+<p>Digunakan untuk berbagai operasi dan konstanta matematika.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span></code></pre></div>
+<p>Contohnya dapat digunakan untuk operasi seperti akar kuadrat, pembulatan, fungsi trigonometri, dan berbagai operasi matematika lainnya.</p>
+<h3 id="datetime"><code>datetime</code><a class="headerlink" href="#datetime" title="Permanent link">&para;</a></h3>
+<p>Digunakan untuk bekerja dengan tanggal dan waktu.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+</span></code></pre></div>
+<h3 id="os"><code>os</code><a class="headerlink" href="#os" title="Permanent link">&para;</a></h3>
+<p>Menyediakan functionality untuk berinteraksi dengan sistem operasi.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+</span></code></pre></div>
+<h3 id="json"><code>json</code><a class="headerlink" href="#json" title="Permanent link">&para;</a></h3>
+<p>Digunakan untuk bekerja dengan data dalam format JSON.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span></code></pre></div>
+<h3 id="pathlib"><code>pathlib</code><a class="headerlink" href="#pathlib" title="Permanent link">&para;</a></h3>
+<p>Digunakan untuk bekerja dengan path dan file system secara lebih terstruktur.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+</span></code></pre></div>
+<p>Module-module tersebut hanya sebagian kecil dari Standard Library Python.</p>
+<h2 id="tidak-perlu-menghafal-semua-module">Tidak Perlu Menghafal Semua Module<a class="headerlink" href="#tidak-perlu-menghafal-semua-module" title="Permanent link">&para;</a></h2>
+<p>Python memiliki Standard Library yang sangat luas. Karena itu, developer tidak perlu menghafal seluruh module dan function yang tersedia.</p>
+<p>Yang lebih penting adalah mengetahui:</p>
+<ol>
+<li><strong>Masalah apa yang sedang ingin diselesaikan.</strong></li>
+<li><strong>Apakah Python Standard Library sudah menyediakan solusinya.</strong></li>
+<li><strong>Module apa yang dapat digunakan.</strong></li>
+<li><strong>Bagaimana membaca dokumentasi module tersebut.</strong></li>
+</ol>
+<p>Contohnya, ketika membutuhkan functionality untuk menghasilkan nilai acak:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Butuh random data"] --&gt; n1["Cari Standard Library"] --&gt; n2["random"] --&gt; n3["Baca dokumentasi"] --&gt; n4["Gunakan function yang sesuai"]</code></pre>
+<p>Kemampuan menemukan functionality yang sudah tersedia merupakan skill penting dalam pemrograman.</p>
+<h2 id="menggunakan-help">Menggunakan <code>help()</code><a class="headerlink" href="#menggunakan-help" title="Permanent link">&para;</a></h2>
+<p>Python menyediakan function <code>help()</code> yang dapat digunakan untuk melihat informasi mengenai module atau object.</p>
+<p>Contohnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">help</span><span class="p">(</span><span class="n">random</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Python akan menampilkan informasi dokumentasi mengenai module tersebut.</p>
+<p><code>help()</code> berguna ketika kita ingin memahami functionality yang tersedia tanpa harus menghafalnya.</p>
+<h2 id="menggunakan-dir">Menggunakan <code>dir()</code><a class="headerlink" href="#menggunakan-dir" title="Permanent link">&para;</a></h2>
+<p>Function <code>dir()</code> dapat digunakan untuk melihat nama attribute dan method yang tersedia pada sebuah object atau module.</p>
+<p>Contohnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="nb">print</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="n">random</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Hasilnya berupa daftar nama attribute dan function yang tersedia dalam module tersebut.</p>
+<p>Misalnya kita dapat menemukan nama seperti:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>choice
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>randint
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>random
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>shuffle
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>...
+</span></code></pre></div>
+<p>Perlu diperhatikan bahwa <code>dir()</code> hanya membantu melihat apa yang tersedia. Untuk mengetahui cara penggunaan dan parameter sebuah function, kita tetap perlu membaca dokumentasi.</p>
+<h2 id="help-vs-dir"><code>help()</code> vs <code>dir()</code><a class="headerlink" href="#help-vs-dir" title="Permanent link">&para;</a></h2>
+<p>Keduanya memiliki tujuan yang berbeda.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dir()</code></td>
+<td>Melihat nama attribute dan method yang tersedia</td>
+</tr>
+<tr>
+<td><code>help()</code></td>
+<td>Melihat dokumentasi dan penjelasan mengenai object atau module</td>
+</tr>
+</tbody>
+</table>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["dir()"] --&gt; n1["#quot;Apa saja yang tersedia?#quot;&lt;br/&gt;help()"] --&gt; n2["#quot;Bagaimana cara menggunakannya?#quot;"]</code></pre>
+<p>Keduanya dapat digunakan sebagai alat eksplorasi ketika mempelajari module Python.</p>
+<h2 id="dokumentasi-standard-library">Dokumentasi Standard Library<a class="headerlink" href="#dokumentasi-standard-library" title="Permanent link">&para;</a></h2>
+<p>Selain menggunakan <code>help()</code> dan <code>dir()</code>, cara terbaik untuk memahami Standard Library adalah membaca <strong>dokumentasi resmi Python</strong>.</p>
+<p>Dokumentasi memberikan informasi lebih lengkap mengenai:</p>
+<ul>
+<li>Module.</li>
+<li>Function.</li>
+<li>Class.</li>
+<li>Parameter.</li>
+<li>Return value.</li>
+<li>Exception.</li>
+<li>Contoh penggunaan.</li>
+<li>Perilaku khusus sebuah functionality.</li>
+</ul>
+<p>Kemampuan membaca dokumentasi merupakan bagian penting dari kemampuan seorang Python developer.</p>
+<h2 id="standard-library-vs-third-party-library">Standard Library vs Third-Party Library<a class="headerlink" href="#standard-library-vs-third-party-library" title="Permanent link">&para;</a></h2>
+<p>Penting juga untuk membedakan module yang sudah tersedia bersama Python dengan library pihak ketiga.</p>
+<h3 id="standard-library">Standard Library<a class="headerlink" href="#standard-library" title="Permanent link">&para;</a></h3>
+<p>Sudah tersedia bersama instalasi Python.</p>
+<p>Contohnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+</span></code></pre></div>
+<p>Tidak perlu melakukan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>pip install ...
+</span></code></pre></div>
+<p>untuk module tersebut.</p>
+<h3 id="third-party-library">Third-Party Library<a class="headerlink" href="#third-party-library" title="Permanent link">&para;</a></h3>
+<p>Dibuat dan didistribusikan oleh pihak lain di luar Standard Library Python.</p>
+<p>Contohnya dapat mencakup berbagai library untuk:</p>
+<ul>
+<li>Data science.</li>
+<li>Machine learning.</li>
+<li>Web development.</li>
+<li>Scientific computing.</li>
+<li>Automation.</li>
+<li>dan kebutuhan lainnya.</li>
+</ul>
+<p>Biasanya library pihak ketiga dikelola menggunakan package manager seperti <code>pip</code>.</p>
+<p>Secara sederhana:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Python
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>  │
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>  ├── Standard Library
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>  │      ↓
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>  │   tersedia bersama Python
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>  │
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>  └── Third-Party Library
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>         ↓
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>      biasanya di-install
+</span></code></pre></div>
+<h2 id="mengapa-standard-library-penting">Mengapa Standard Library Penting?<a class="headerlink" href="#mengapa-standard-library-penting" title="Permanent link">&para;</a></h2>
+<p>Standard Library menjadi salah satu kekuatan Python karena menyediakan banyak functionality yang dapat langsung digunakan.</p>
+<p>Developer dapat menggabungkan module-module tersebut untuk membangun aplikasi tanpa harus selalu bergantung pada library eksternal.</p>
+<p>Misalnya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["random"] --&gt; n1["Data acak&lt;br/&gt;datetime"] --&gt; n2["Tanggal dan waktu&lt;br/&gt;json"] --&gt; n3["Data JSON&lt;br/&gt;pathlib"] --&gt; n4["File dan path&lt;br/&gt;os"] --&gt; n5["Sistem operasi"]</code></pre>
+<p>Dengan memahami keberadaan module-module tersebut, kita dapat menghindari pembuatan kode yang sebenarnya sudah tersedia di Python.</p>
+<h2 id="pola-belajar-yang-disarankan">Pola Belajar yang Disarankan<a class="headerlink" href="#pola-belajar-yang-disarankan" title="Permanent link">&para;</a></h2>
+<p>Jangan mencoba menghafal seluruh Standard Library.</p>
+<p>Gunakan pendekatan:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Temukan masalah"] --&gt; n1["Cari functionality yang dibutuhkan"] --&gt; n2["Cari module Standard Library"] --&gt; n3["Baca dokumentasi"] --&gt; n4["Pelajari contoh penggunaan"] --&gt; n5["Implementasikan"]</code></pre>
+<p>Misalnya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["#quot;Saya membutuhkan angka acak#quot;"] --&gt; n1["Cari Python random"] --&gt; n2["Module random"] --&gt; n3["Baca dokumentasi"] --&gt; n4["Gunakan randint(), choice(), dll."]</code></pre>
+<p>Pendekatan ini jauh lebih efektif dibandingkan menghafal semua function yang tersedia.</p>
+<h2 id="kesimpulan">Kesimpulan<a class="headerlink" href="#kesimpulan" title="Permanent link">&para;</a></h2>
+<p><strong>Python Standard Library</strong> menyediakan berbagai module yang sudah tersedia bersama instalasi Python dan dapat digunakan untuk menyelesaikan berbagai kebutuhan pemrograman.</p>
+<p>Contoh module yang perlu mulai dikenali:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>random      → nilai acak
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>math        → operasi matematika
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>datetime    → tanggal dan waktu
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>os          → sistem operasi
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>json        → data JSON
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>pathlib     → file dan path
+</span></code></pre></div>
+<p>Untuk menggunakannya, kita biasanya melakukan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">nama_module</span>
+</span></code></pre></div>
+<p>Kemudian menggunakan functionality yang disediakan oleh module tersebut.</p>
+<p>Dalam proses belajar, tidak perlu menghafal seluruh Standard Library. Yang lebih penting adalah mengetahui bahwa functionality tersebut <strong>mungkin sudah tersedia</strong>, kemudian mampu menemukan dan memahami penggunaannya melalui dokumentasi.</p>
+<p>Tools seperti:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">dir</span><span class="p">()</span>
+</span></code></pre></div>
+<p>dan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">help</span><span class="p">()</span>
+</span></code></pre></div>
+<p>dapat membantu mengeksplorasi module secara langsung.</p>
+<p>Pemahaman mengenai Standard Library akan menjadi bekal penting sebelum masuk ke pembahasan <strong>package pihak ketiga dan <code>pip</code></strong>, karena kita perlu memahami kapan harus menggunakan functionality bawaan Python dan kapan membutuhkan library eksternal.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-name/" class="md-footer__link md-footer__link--prev" aria-label="Previous: __name__">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                __name__
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-sys/" class="md-footer__link md-footer__link--next" aria-label="Next: Modul sys">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Modul sys
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.prune", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

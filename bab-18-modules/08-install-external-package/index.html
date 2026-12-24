@@ -1,0 +1,2528 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi belajar pemrograman Python.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-python/bab-18-modules/08-install-external-package/">
+      
+      
+        <link rel="prev" href="../07-python-package-index/">
+      
+      
+        <link rel="next" href="../09-virtual-environments/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Menginstal External Packages - Materi Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#menginstal-external-packages" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi Python" class="md-header__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Menginstal External Packages
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi Python" class="md-nav__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar-lanjutan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-13-oop/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-Oriented Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-14-functional-programming/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-15-decorators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decorators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-16-error-handling/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-17-generators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules dan Package
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules dan Package
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cara Mengimpor Modul
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-name/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    __name__
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-built-in-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Built-in Modules & Standard Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-sys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modul sys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-latihan-tebak-angka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latihan: Tebak Angka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-package-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Package Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menginstal External Packages
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menginstal External Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pengertian-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pengertian External Package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menilai-popularitas-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menilai Popularitas Package
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Menilai Popularitas Package">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stars
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalasi-package-melalui-pycharm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalasi Package melalui PyCharm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalasi-package-menggunakan-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalasi Package Menggunakan pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengecek-versi-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengecek Versi pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meng-upgrade-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meng-upgrade pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#melihat-package-yang-terinstal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Melihat Package yang Terinstal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan External Package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-menggunakan-pyjokes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Menggunakan pyjokes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perbedaan-instalasi-melalui-ide-dan-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbedaan Instalasi melalui IDE dan Terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#masalah-modulenotfounderror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Masalah ModuleNotFoundError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#masalah-perbedaan-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Masalah Perbedaan Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memahami-python-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memahami Python Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-external-package-sangat-berguna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa External Package Sangat Berguna?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-library-atau-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Library atau External Package?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Best Practices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-gunakan-package-yang-dibutuhkan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Gunakan Package yang Dibutuhkan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-periksa-package-sebelum-menggunakannya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Periksa Package Sebelum Menggunakannya
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-gunakan-environment-yang-tepat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Gunakan Environment yang Tepat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-jangan-menginstal-semua-package-secara-global" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Jangan Menginstal Semua Package Secara Global
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alur-lengkap-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alur Lengkap External Package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-virtual-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-useful-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Useful Modules Standard Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-menguji-kode-dengan-unittest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menguji Kode dengan unittest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-19-file-io/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File I/O
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-20-regex/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-21-machine-learning/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pengertian-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pengertian External Package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menilai-popularitas-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menilai Popularitas Package
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Menilai Popularitas Package">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stars
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalasi-package-melalui-pycharm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalasi Package melalui PyCharm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalasi-package-menggunakan-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalasi Package Menggunakan pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengecek-versi-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengecek Versi pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meng-upgrade-pip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meng-upgrade pip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#melihat-package-yang-terinstal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Melihat Package yang Terinstal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan External Package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-menggunakan-pyjokes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Menggunakan pyjokes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perbedaan-instalasi-melalui-ide-dan-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbedaan Instalasi melalui IDE dan Terminal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#masalah-modulenotfounderror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Masalah ModuleNotFoundError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#masalah-perbedaan-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Masalah Perbedaan Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memahami-python-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memahami Python Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-external-package-sangat-berguna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa External Package Sangat Berguna?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-library-atau-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard Library atau External Package?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Best Practices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-gunakan-package-yang-dibutuhkan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Gunakan Package yang Dibutuhkan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-periksa-package-sebelum-menggunakannya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Periksa Package Sebelum Menggunakannya
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-gunakan-environment-yang-tepat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Gunakan Environment yang Tepat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-jangan-menginstal-semua-package-secara-global" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Jangan Menginstal Semua Package Secara Global
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alur-lengkap-external-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alur Lengkap External Package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Modules dan Package
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="menginstal-external-packages">Menginstal External Packages<a class="headerlink" href="#menginstal-external-packages" title="Permanent link">&para;</a></h1>
+<p>Python memiliki Standard Library yang menyediakan banyak functionality bawaan. Namun, dalam pengembangan aplikasi, terkadang kita membutuhkan functionality yang tidak tersedia secara langsung dari Standard Library.</p>
+<p>Untuk kebutuhan tersebut, kita dapat menggunakan <strong>External Package</strong> atau <strong>Third-Party Package</strong> yang dibuat dan dibagikan oleh developer lain maupun komunitas Python.</p>
+<h2 id="pengertian-external-package">Pengertian External Package<a class="headerlink" href="#pengertian-external-package" title="Permanent link">&para;</a></h2>
+<p><strong>External Package</strong> adalah kumpulan kode yang dibuat oleh developer atau komunitas dan dapat digunakan kembali dalam project Python.</p>
+<p>Dengan menggunakan package, kita tidak perlu membuat functionality tertentu dari awal.</p>
+<p>Contohnya, daripada membuat sendiri library untuk menghasilkan lelucon secara acak, kita dapat menggunakan package seperti:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pyjokes
+</span></code></pre></div>
+<p>Contoh package lainnya dapat digunakan untuk:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Data Processing
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Web Scraping
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Automation
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Machine Learning
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Image Processing
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Web Development
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>API
+</span></code></pre></div>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Kebutuhan Project"] --&gt; n1["Cari Package yang sesuai"] --&gt; n2["Install Package"] --&gt; n3["Import Package"] --&gt; n4["Gunakan Functionality"]</code></pre>
+<hr />
+<h2 id="pypi">PyPI<a class="headerlink" href="#pypi" title="Permanent link">&para;</a></h2>
+<p><strong>PyPI (Python Package Index)</strong> adalah repository publik yang digunakan untuk mendistribusikan package Python.</p>
+<p>Developer dapat mempublikasikan package mereka di PyPI sehingga dapat digunakan oleh developer lain.</p>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Developer"] --&gt; n1["Membuat Package"] --&gt; n2["Publish ke PyPI"] --&gt; n3["Developer lain"] --&gt; n4["Install Package"] --&gt; n5["Gunakan dalam Project"]</code></pre>
+<p>PyPI menyediakan berbagai package untuk kebutuhan yang sangat beragam.</p>
+<hr />
+<h2 id="menilai-popularitas-package">Menilai Popularitas Package<a class="headerlink" href="#menilai-popularitas-package" title="Permanent link">&para;</a></h2>
+<p>Ketika mencari external package, kita perlu mempertimbangkan apakah package tersebut cukup populer dan dapat dipercaya.</p>
+<p>Salah satu indikator yang dapat diperhatikan ketika melihat project di GitHub adalah:</p>
+<ul>
+<li><strong>Stars</strong></li>
+<li><strong>Forks</strong></li>
+</ul>
+<h3 id="stars">Stars<a class="headerlink" href="#stars" title="Permanent link">&para;</a></h3>
+<p>Stars dapat menjadi salah satu indikator popularitas sebuah repository.</p>
+<p>Semakin banyak stars, biasanya semakin banyak pengguna atau developer yang memberikan apresiasi terhadap project tersebut.</p>
+<p>Namun, jumlah stars tidak dapat dijadikan satu-satunya indikator kualitas atau keamanan sebuah package.</p>
+<h3 id="forks">Forks<a class="headerlink" href="#forks" title="Permanent link">&para;</a></h3>
+<p>Fork menunjukkan bahwa repository telah disalin ke repository lain untuk dikembangkan atau digunakan sebagai dasar pengembangan.</p>
+<p>Jumlah forks juga dapat memberikan gambaran mengenai tingkat perhatian komunitas terhadap sebuah project.</p>
+<hr />
+<h2 id="instalasi-package-melalui-pycharm">Instalasi Package melalui PyCharm<a class="headerlink" href="#instalasi-package-melalui-pycharm" title="Permanent link">&para;</a></h2>
+<p>Selain menggunakan terminal, package Python dapat diinstal melalui IDE seperti <strong>PyCharm</strong>.</p>
+<p>Langkah umumnya:</p>
+<ol>
+<li>Buka <strong>Preferences</strong> atau <strong>Settings</strong> di PyCharm.</li>
+<li>Masuk ke bagian <strong>Project</strong>.</li>
+<li>Pilih <strong>Project Interpreter</strong> atau pengaturan interpreter/package yang sesuai dengan versi PyCharm yang digunakan.</li>
+<li>Klik tombol <strong><code>+</code></strong> untuk menambahkan package.</li>
+<li>Cari nama package yang ingin digunakan.</li>
+<li>Pilih package.</li>
+<li>Klik <strong>Install Package</strong>.</li>
+<li>Tunggu hingga proses instalasi selesai.</li>
+</ol>
+<p>Contohnya kita ingin menggunakan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pyjokes
+</span></code></pre></div>
+<p>Cari:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pyjokes
+</span></code></pre></div>
+<p>kemudian pilih package dan lakukan instalasi.</p>
+<p>Package akan dipasang ke environment/interpreter yang sedang digunakan oleh project.</p>
+<hr />
+<h2 id="instalasi-package-menggunakan-pip">Instalasi Package Menggunakan <code>pip</code><a class="headerlink" href="#instalasi-package-menggunakan-pip" title="Permanent link">&para;</a></h2>
+<p>Selain melalui IDE, cara yang umum digunakan adalah menggunakan <strong><code>pip</code></strong> melalui Terminal atau Command Prompt.</p>
+<p><code>pip</code> merupakan package installer yang digunakan untuk menginstal dan mengelola package Python.</p>
+<p>Sintaks dasarnya:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>nama_package
+</span></code></pre></div>
+<p>Contohnya:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pyjokes
+</span></code></pre></div>
+<p>Pada beberapa sistem, terutama ketika terdapat beberapa instalasi Python, kita juga dapat menggunakan:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip3<span class="w"> </span>install<span class="w"> </span>pyjokes
+</span></code></pre></div>
+<p>Penggunaan <code>pip</code> atau <code>pip3</code> dapat bergantung pada konfigurasi Python pada sistem yang digunakan.</p>
+<hr />
+<h2 id="mengecek-versi-pip">Mengecek Versi <code>pip</code><a class="headerlink" href="#mengecek-versi-pip" title="Permanent link">&para;</a></h2>
+<p>Untuk mengetahui versi <code>pip</code> yang sedang digunakan:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pip3<span class="w"> </span>-V
+</span></code></pre></div>
+<p>Contoh output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pip 25.x from ... (python 3.x)
+</span></code></pre></div>
+<p>Informasi tersebut dapat membantu memastikan <code>pip</code> terhubung dengan instalasi Python yang sesuai.</p>
+<hr />
+<h2 id="meng-upgrade-pip">Meng-upgrade <code>pip</code><a class="headerlink" href="#meng-upgrade-pip" title="Permanent link">&para;</a></h2>
+<p><code>pip</code> juga dapat diperbarui menggunakan perintah:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pip3<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+</span></code></pre></div>
+<p>Perintah tersebut akan meminta <code>pip</code> untuk menggunakan versi yang lebih baru jika tersedia.</p>
+<hr />
+<h2 id="melihat-package-yang-terinstal">Melihat Package yang Terinstal<a class="headerlink" href="#melihat-package-yang-terinstal" title="Permanent link">&para;</a></h2>
+<p>Untuk melihat daftar package yang telah terinstal pada environment Python:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pip3<span class="w"> </span>list
+</span></code></pre></div>
+<p>Contoh:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Package    Version
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>---------- -------
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>pip        ...
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>pyjokes    ...
+</span></code></pre></div>
+<p>Perlu diperhatikan bahwa daftar package bergantung pada <strong>environment Python</strong> yang sedang digunakan.</p>
+<hr />
+<h2 id="menggunakan-external-package">Menggunakan External Package<a class="headerlink" href="#menggunakan-external-package" title="Permanent link">&para;</a></h2>
+<p>Setelah package berhasil diinstal, package tersebut dapat digunakan di dalam program Python dengan <code>import</code>.</p>
+<p>Contohnya kita telah menginstal:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pyjokes
+</span></code></pre></div>
+<p>Kemudian pada file Python:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pyjokes</span>
+</span></code></pre></div>
+<p>Setelah itu, kita dapat menggunakan functionality yang disediakan oleh package tersebut.</p>
+<hr />
+<h2 id="contoh-menggunakan-pyjokes">Contoh Menggunakan <code>pyjokes</code><a class="headerlink" href="#contoh-menggunakan-pyjokes" title="Permanent link">&para;</a></h2>
+<p>Package <code>pyjokes</code> dapat digunakan untuk menghasilkan lelucon secara acak.</p>
+<p>Contoh:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pyjokes</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">joke</span> <span class="o">=</span> <span class="n">pyjokes</span><span class="o">.</span><span class="n">get_joke</span><span class="p">(</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">language</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">category</span><span class="o">=</span><span class="s2">"neutral"</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">joke</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Program akan mengambil sebuah lelucon dan menampilkannya ke layar.</p>
+<p>Alur penggunaannya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["PyPI"] --&gt; n1["pyjokes"] --&gt; n2["pip install pyjokes"] --&gt; n3["import pyjokes"] --&gt; n4["pyjokes.get_joke()"] --&gt; n5["Output"]</code></pre>
+<hr />
+<h2 id="perbedaan-instalasi-melalui-ide-dan-terminal">Perbedaan Instalasi melalui IDE dan Terminal<a class="headerlink" href="#perbedaan-instalasi-melalui-ide-dan-terminal" title="Permanent link">&para;</a></h2>
+<p>Package dapat diinstal dengan beberapa cara.</p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Cara</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyCharm</td>
+<td>Menggunakan menu package/interpreter</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>Menggunakan <code>pip install</code></td>
+</tr>
+<tr>
+<td>Command Prompt</td>
+<td>Menggunakan <code>pip install</code></td>
+</tr>
+</tbody>
+</table>
+<p>Walaupun menggunakan interface yang berbeda, tujuan akhirnya sama, yaitu memasang package ke environment Python yang digunakan project.</p>
+<hr />
+<h2 id="masalah-modulenotfounderror">Masalah <code>ModuleNotFoundError</code><a class="headerlink" href="#masalah-modulenotfounderror" title="Permanent link">&para;</a></h2>
+<p>Salah satu masalah yang sering terjadi setelah menginstal external package adalah:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ModuleNotFoundError
+</span></code></pre></div>
+<p>Error tersebut dapat terjadi ketika Python tidak menemukan module yang ingin di-import.</p>
+<p>Misalnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pyjokes</span>
+</span></code></pre></div>
+<p>tetapi Python menghasilkan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ModuleNotFoundError: No module named 'pyjokes'
+</span></code></pre></div>
+<p>Salah satu penyebab yang umum adalah package diinstal pada <strong>environment yang berbeda</strong> dengan environment yang digunakan untuk menjalankan program.</p>
+<hr />
+<h2 id="masalah-perbedaan-environment">Masalah Perbedaan Environment<a class="headerlink" href="#masalah-perbedaan-environment" title="Permanent link">&para;</a></h2>
+<p>Misalnya kita memiliki:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["PyCharm"] --&gt; n1["Python Environment A"] --&gt; n2["pyjokes terinstal"]</code></pre>
+<p>Tetapi ketika menjalankan program melalui terminal:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Terminal"] --&gt; n1["Python Environment B"] --&gt; n2["pyjokes tidak terinstal"]</code></pre>
+<p>Akibatnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pyjokes</span>
+</span></code></pre></div>
+<p>dapat menghasilkan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>ModuleNotFoundError
+</span></code></pre></div>
+<p>Karena package memang tidak tersedia pada environment yang digunakan oleh program.</p>
+<hr />
+<h2 id="memahami-python-environment">Memahami Python Environment<a class="headerlink" href="#memahami-python-environment" title="Permanent link">&para;</a></h2>
+<p>Ketika bekerja dengan package, penting untuk memahami bahwa package tidak selalu tersedia untuk seluruh instalasi Python pada komputer.</p>
+<p>Package biasanya diinstal ke <strong>environment tertentu</strong>.</p>
+<p>Contohnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Python Environment A
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>├── requests
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>├── pyjokes
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>└── numpy
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>Python Environment B
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>├── requests
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>└── pandas
+</span></code></pre></div>
+<p>Kedua environment tersebut dapat memiliki package yang berbeda.</p>
+<p>Karena itu, ketika terjadi <code>ModuleNotFoundError</code>, salah satu hal pertama yang perlu diperiksa adalah:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Apakah package sudah diinstal
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>pada environment yang sedang digunakan?
+</span></code></pre></div>
+<hr />
+<h2 id="mengapa-external-package-sangat-berguna">Mengapa External Package Sangat Berguna?<a class="headerlink" href="#mengapa-external-package-sangat-berguna" title="Permanent link">&para;</a></h2>
+<p>Ekosistem Python memiliki banyak package yang dapat digunakan untuk mempercepat pengembangan.</p>
+<p>Misalnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Project
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>   │
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>   ├── Standard Library
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>   │
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>   └── External Packages
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>          │
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>          ├── Data Processing
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>          ├── Web Development
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>          ├── Automation
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>          ├── Machine Learning
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>          └── Image Processing
+</span></code></pre></div>
+<p>Dengan memanfaatkan package yang sudah tersedia, developer dapat lebih fokus pada <strong>logika utama aplikasi</strong> daripada membuat semua functionality dari awal.</p>
+<hr />
+<h2 id="standard-library-atau-external-package">Standard Library atau External Package?<a class="headerlink" href="#standard-library-atau-external-package" title="Permanent link">&para;</a></h2>
+<p>Sebelum menginstal external package, sebaiknya periksa terlebih dahulu apakah Python Standard Library sudah menyediakan functionality yang dibutuhkan.</p>
+<p>Misalnya Python sudah menyediakan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span></code></pre></div>
+<p>untuk kebutuhan random data.</p>
+<p>Python juga menyediakan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span></code></pre></div>
+<p>untuk bekerja dengan JSON.</p>
+<p>Jika functionality yang dibutuhkan sudah tersedia dan cukup untuk kebutuhan project, kita tidak selalu membutuhkan external package.</p>
+<p>Alur yang baik:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Butuh functionality
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>        ↓
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>Cek Standard Library
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>        ↓
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>Sudah tersedia?
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>     ↙       ↘
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>   Ya        Tidak
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>   ↓           ↓
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>Gunakan      Cari External Package
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>               ↓
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>              PyPI
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>               ↓
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>              pip
+</span></code></pre></div>
+<hr />
+<h2 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">&para;</a></h2>
+<p>Beberapa kebiasaan yang baik ketika menggunakan external package:</p>
+<h3 id="1-gunakan-package-yang-dibutuhkan">1. Gunakan Package yang Dibutuhkan<a class="headerlink" href="#1-gunakan-package-yang-dibutuhkan" title="Permanent link">&para;</a></h3>
+<p>Jangan menambahkan package hanya karena populer.</p>
+<p>Pastikan package benar-benar memberikan functionality yang dibutuhkan project.</p>
+<h3 id="2-periksa-package-sebelum-menggunakannya">2. Periksa Package Sebelum Menggunakannya<a class="headerlink" href="#2-periksa-package-sebelum-menggunakannya" title="Permanent link">&para;</a></h3>
+<p>Perhatikan beberapa hal seperti:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Dokumentasi
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>Aktivitas Project
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>Popularitas
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>Komunitas
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>Kompatibilitas
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>Keamanan
+</span></code></pre></div>
+<p>Stars dan forks dapat menjadi salah satu informasi tambahan, tetapi jangan digunakan sebagai satu-satunya ukuran kualitas.</p>
+<h3 id="3-gunakan-environment-yang-tepat">3. Gunakan Environment yang Tepat<a class="headerlink" href="#3-gunakan-environment-yang-tepat" title="Permanent link">&para;</a></h3>
+<p>Pastikan package diinstal pada environment yang digunakan untuk menjalankan program.</p>
+<h3 id="4-jangan-menginstal-semua-package-secara-global">4. Jangan Menginstal Semua Package Secara Global<a class="headerlink" href="#4-jangan-menginstal-semua-package-secara-global" title="Permanent link">&para;</a></h3>
+<p>Untuk project yang lebih serius, sebaiknya gunakan <strong>virtual environment</strong> sehingga dependency setiap project dapat dikelola secara terpisah.</p>
+<hr />
+<h2 id="alur-lengkap-external-package">Alur Lengkap External Package<a class="headerlink" href="#alur-lengkap-external-package" title="Permanent link">&para;</a></h2>
+<p>Secara keseluruhan, proses menggunakan external package dapat digambarkan seperti berikut:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Memiliki kebutuhan"] --&gt; n1["Cek Standard Library"] --&gt; n2["Tidak tersedia?"] --&gt; n3["Cari package di PyPI"] --&gt; n4["Evaluasi package"] --&gt; n5["Install menggunakan pip"] --&gt; n6["Package masuk ke environment"] --&gt; n7["Import ke program"] --&gt; n8["Gunakan functionality"]</code></pre>
+<p>Contohnya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Butuh ASCII Art"] --&gt; n1["Cari package"] --&gt; n2["pyfiglet"] --&gt; n3["pip install pyfiglet"] --&gt; n4["import pyfiglet"] --&gt; n5["Gunakan package"]</code></pre>
+<hr />
+<h2 id="kesimpulan">Kesimpulan<a class="headerlink" href="#kesimpulan" title="Permanent link">&para;</a></h2>
+<p><strong>External Package</strong> memungkinkan kita menggunakan kode yang dibuat oleh developer lain atau komunitas untuk mempercepat pengembangan aplikasi.</p>
+<p><strong>PyPI</strong> merupakan repository publik tempat berbagai package Python tersedia.</p>
+<p>Sedangkan <strong><code>pip</code></strong> digunakan untuk menginstal dan mengelola package tersebut.</p>
+<p>Perintah dasar yang perlu diketahui:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>pip<span class="w"> </span>install<span class="w"> </span>nama_package
+</span></code></pre></div>
+<p>untuk menginstal package.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>pip3<span class="w"> </span>-V
+</span></code></pre></div>
+<p>untuk memeriksa versi <code>pip</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>pip3<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+</span></code></pre></div>
+<p>untuk memperbarui <code>pip</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>pip3<span class="w"> </span>list
+</span></code></pre></div>
+<p>untuk melihat package yang terinstal.</p>
+<p>Setelah package diinstal, package dapat digunakan melalui:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">nama_package</span>
+</span></code></pre></div>
+<p>Hal yang penting untuk dipahami bukan hanya cara menginstal package, tetapi juga <strong>environment tempat package tersebut diinstal</strong>. Perbedaan environment merupakan salah satu penyebab umum munculnya <code>ModuleNotFoundError</code>.</p>
+<p>Setelah memahami external package dan <code>pip</code>, materi berikutnya yang penting dipelajari adalah <strong>Virtual Environment (<code>venv</code>)</strong>, karena virtual environment memungkinkan setiap project memiliki dependency yang terisolasi dan tidak saling mengganggu.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../07-python-package-index/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Python Package Index">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Python Package Index
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../09-virtual-environments/" class="md-footer__link md-footer__link--next" aria-label="Next: Virtual Environments">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Virtual Environments
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.prune", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

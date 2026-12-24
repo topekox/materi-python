@@ -1,0 +1,2735 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi belajar pemrograman Python.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-python/bab-01-pengenalan/04-python-2-vs-3/">
+      
+      
+        <link rel="prev" href="../03-python-dev-environment/">
+      
+      
+        <link rel="next" href="../05-install-python/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Python 2 vs Python 3 - Materi Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-2-vs-python-3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi Python" class="md-header__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python 2 vs Python 3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi Python" class="md-nav__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../python-dasar/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python Dasar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pengenalan Python
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pengenalan Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-konsep-dasar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Konsep Dasar Pemrograman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-cara-kerja-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cara Kerja Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-python-dev-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python 2 vs Python 3
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python 2 vs Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sejarah-singkat-python-2-dan-python-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sejarah Singkat Python 2 dan Python 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-python-2-sudah-tidak-digunakan-untuk-pengembangan-baru" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Python 2 Sudah Tidak Digunakan untuk Pengembangan Baru
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-perbedaan-sintaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Perbedaan Sintaks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Perbedaan Sintaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-perbedaan-pembagian-angka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Perbedaan Pembagian Angka
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Perbedaan Pembagian Angka">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-string-dan-unicode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. String dan Unicode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-library-dan-ekosistem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Library dan Ekosistem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-perbedaan-sintaks-lainnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Perbedaan Sintaks Lainnya
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Perbedaan Sintaks Lainnya">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-python-2-vs-python-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Python 2 vs Python 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-mengapa-python-3-menjadi-standar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Mengapa Python 3 Menjadi Standar?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-apakah-perlu-belajar-python-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Apakah Perlu Belajar Python 2?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-bagaimana-jika-menemukan-tutorial-python-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Bagaimana Jika Menemukan Tutorial Python 2?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-python-yang-digunakan-dalam-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Python yang Digunakan dalam Pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-install-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalasi Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-input-dan-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input dan Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-02-tipe-data-angka/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipe Data dan Angka
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-03-variabel-ekspresi/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variabel dan Ekspresi
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-04-string/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-05-boolean-komentar/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boolean, Komentar, dan Latihan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-06-list/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    List
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-07-dictionary/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dictionary
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-08-tuple-set/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuple dan Set
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar-lanjutan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-13-oop/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-Oriented Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-14-functional-programming/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-15-decorators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decorators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-16-error-handling/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-17-generators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-18-modules/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules dan Package
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-19-file-io/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File I/O
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-20-regex/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-21-machine-learning/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-sejarah-singkat-python-2-dan-python-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sejarah Singkat Python 2 dan Python 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-python-2-sudah-tidak-digunakan-untuk-pengembangan-baru" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Python 2 Sudah Tidak Digunakan untuk Pengembangan Baru
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-perbedaan-sintaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Perbedaan Sintaks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Perbedaan Sintaks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-perbedaan-pembagian-angka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Perbedaan Pembagian Angka
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Perbedaan Pembagian Angka">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-string-dan-unicode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. String dan Unicode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-library-dan-ekosistem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Library dan Ekosistem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-perbedaan-sintaks-lainnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Perbedaan Sintaks Lainnya
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Perbedaan Sintaks Lainnya">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-python-2-vs-python-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Python 2 vs Python 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-mengapa-python-3-menjadi-standar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Mengapa Python 3 Menjadi Standar?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-apakah-perlu-belajar-python-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Apakah Perlu Belajar Python 2?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-bagaimana-jika-menemukan-tutorial-python-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Bagaimana Jika Menemukan Tutorial Python 2?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-python-yang-digunakan-dalam-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Python yang Digunakan dalam Pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../python-dasar/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Python Dasar
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Pengenalan Python
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="python-2-vs-python-3">Python 2 vs Python 3<a class="headerlink" href="#python-2-vs-python-3" title="Permanent link">&para;</a></h1>
+<p>Python memiliki dua versi utama yang pernah digunakan secara luas, yaitu <strong>Python 2</strong> dan <strong>Python 3</strong>.</p>
+<p>Python 2 merupakan versi Python yang sangat populer pada masanya. Namun, Python 2 sudah tidak lagi dikembangkan secara resmi dan dukungan resminya telah dihentikan.</p>
+<p>Python 3 merupakan penerus Python 2 dan menjadi versi Python yang digunakan untuk pengembangan modern.</p>
+<p>Bagi yang baru belajar Python, <strong>Python 3 adalah pilihan yang harus digunakan</strong>.</p>
+<hr />
+<h2 id="1-sejarah-singkat-python-2-dan-python-3">1. Sejarah Singkat Python 2 dan Python 3<a class="headerlink" href="#1-sejarah-singkat-python-2-dan-python-3" title="Permanent link">&para;</a></h2>
+<p>Python 2 pertama kali dirilis pada tahun <strong>2000</strong> dan kemudian digunakan secara luas dalam berbagai proyek perangkat lunak.</p>
+<p>Seiring perkembangan bahasa, muncul kebutuhan untuk melakukan perubahan besar yang tidak dapat dilakukan secara sepenuhnya kompatibel dengan Python 2.</p>
+<p>Karena itu, Python 3 diperkenalkan pada tahun <strong>2008</strong>.</p>
+<p>Python 3 membawa berbagai perbaikan dan perubahan desain. Namun, beberapa perubahan tersebut menyebabkan kode Python 2 tidak selalu dapat dijalankan langsung menggunakan Python 3.</p>
+<p>Untuk memberikan waktu kepada developer melakukan migrasi, Python 2 dan Python 3 sempat digunakan secara bersamaan selama beberapa tahun.</p>
+<p>Pada akhirnya, dukungan resmi Python 2 dihentikan pada <strong>1 Januari 2020</strong>.</p>
+<hr />
+<h2 id="2-python-2-sudah-tidak-digunakan-untuk-pengembangan-baru">2. Python 2 Sudah Tidak Digunakan untuk Pengembangan Baru<a class="headerlink" href="#2-python-2-sudah-tidak-digunakan-untuk-pengembangan-baru" title="Permanent link">&para;</a></h2>
+<p>Python 2 sudah mencapai <strong>End of Life (EOL)</strong>.</p>
+<p>Artinya, Python 2 tidak lagi menerima:</p>
+<ul>
+<li>Perbaikan bug resmi.</li>
+<li>Security update resmi.</li>
+<li>Pengembangan fitur baru.</li>
+<li>Dukungan resmi dari komunitas Python modern.</li>
+</ul>
+<p>Karena itu, menggunakan Python 2 untuk proyek baru tidak direkomendasikan.</p>
+<p>Python 3 menjadi standar untuk pengembangan Python modern.</p>
+<hr />
+<h2 id="3-perbedaan-sintaks">3. Perbedaan Sintaks<a class="headerlink" href="#3-perbedaan-sintaks" title="Permanent link">&para;</a></h2>
+<p>Salah satu perbedaan yang paling mudah dilihat antara Python 2 dan Python 3 adalah cara menggunakan <code>print</code>.</p>
+<h3 id="python-2">Python 2<a class="headerlink" href="#python-2" title="Permanent link">&para;</a></h3>
+<p>Pada Python 2, <code>print</code> dapat digunakan sebagai statement:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">print</span> <span class="s2">"Hello Python"</span>
+</span></code></pre></div>
+<h3 id="python-3">Python 3<a class="headerlink" href="#python-3" title="Permanent link">&para;</a></h3>
+<p>Pada Python 3, <code>print</code> merupakan function:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello Python"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Perubahan ini merupakan salah satu contoh bahwa kode Python 2 tidak selalu dapat langsung digunakan pada Python 3.</p>
+<hr />
+<h2 id="4-perbedaan-pembagian-angka">4. Perbedaan Pembagian Angka<a class="headerlink" href="#4-perbedaan-pembagian-angka" title="Permanent link">&para;</a></h2>
+<p>Python 2 dan Python 3 juga memiliki perbedaan dalam operasi pembagian bilangan bulat.</p>
+<h3 id="python-2_1">Python 2<a class="headerlink" href="#python-2_1" title="Permanent link">&para;</a></h3>
+<p>Pada Python 2:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="mi">5</span> <span class="o">/</span> <span class="mi">2</span>
+</span></code></pre></div>
+<p>menghasilkan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>2
+</span></code></pre></div>
+<p>Sedangkan pada Python 3:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="mi">5</span> <span class="o">/</span> <span class="mi">2</span>
+</span></code></pre></div>
+<p>menghasilkan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>2.5
+</span></code></pre></div>
+<p>Jika ingin melakukan pembagian bilangan bulat pada Python 3, kita dapat menggunakan operator <code>//</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="mi">5</span> <span class="o">//</span> <span class="mi">2</span>
+</span></code></pre></div>
+<p>Hasilnya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>2
+</span></code></pre></div>
+<p>Perubahan ini membuat perilaku operasi pembagian menjadi lebih intuitif untuk penggunaan umum.</p>
+<hr />
+<h2 id="5-string-dan-unicode">5. String dan Unicode<a class="headerlink" href="#5-string-dan-unicode" title="Permanent link">&para;</a></h2>
+<p>Python 3 memiliki dukungan Unicode yang lebih baik dan lebih konsisten.</p>
+<p>Unicode memungkinkan program menangani berbagai karakter dan bahasa di seluruh dunia.</p>
+<p>Contohnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">nama</span> <span class="o">=</span> <span class="s2">"Budi"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">pesan</span> <span class="o">=</span> <span class="s2">"Selamat belajar Python"</span>
+</span></code></pre></div>
+<p>Python 3 dirancang dengan dukungan Unicode sebagai bagian penting dari sistem string.</p>
+<p>Hal ini sangat membantu ketika aplikasi harus menangani teks dari berbagai bahasa.</p>
+<hr />
+<h2 id="6-library-dan-ekosistem">6. Library dan Ekosistem<a class="headerlink" href="#6-library-dan-ekosistem" title="Permanent link">&para;</a></h2>
+<p>Salah satu alasan utama untuk menggunakan Python 3 adalah perkembangan ekosistem Python modern.</p>
+<p>Library dan framework baru umumnya dikembangkan untuk Python 3.</p>
+<p>Banyak library modern sudah:</p>
+<ul>
+<li>Menghentikan dukungan Python 2.</li>
+<li>Menggunakan fitur khusus Python 3.</li>
+<li>Menyediakan dokumentasi hanya untuk Python 3.</li>
+</ul>
+<p>Karena itu, ketika mempelajari library atau framework Python modern, hampir selalu kita akan menggunakan Python 3.</p>
+<hr />
+<h2 id="7-perbedaan-sintaks-lainnya">7. Perbedaan Sintaks Lainnya<a class="headerlink" href="#7-perbedaan-sintaks-lainnya" title="Permanent link">&para;</a></h2>
+<p>Selain <code>print</code>, terdapat berbagai perubahan sintaks dan perilaku lainnya.</p>
+<p>Contohnya adalah penggunaan <code>input()</code>.</p>
+<h3 id="python-2_2">Python 2<a class="headerlink" href="#python-2_2" title="Permanent link">&para;</a></h3>
+<p>Python 2 memiliki perbedaan perilaku antara <code>input()</code> dan <code>raw_input()</code>.</p>
+<h3 id="python-3_1">Python 3<a class="headerlink" href="#python-3_1" title="Permanent link">&para;</a></h3>
+<p>Python 3 menyederhanakan penggunaan input dengan menggunakan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">nama</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Nama: "</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Perubahan seperti ini membuat beberapa bagian bahasa menjadi lebih konsisten dan mudah dipahami.</p>
+<hr />
+<h2 id="8-python-2-vs-python-3">8. Python 2 vs Python 3<a class="headerlink" href="#8-python-2-vs-python-3" title="Permanent link">&para;</a></h2>
+<p>Secara umum, perbedaannya dapat dirangkum sebagai berikut:</p>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Python 2</th>
+<th>Python 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tahun rilis</td>
+<td>2000</td>
+<td>2008</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>End of Life</td>
+<td>Aktif dikembangkan</td>
+</tr>
+<tr>
+<td>Dukungan resmi</td>
+<td>Tidak tersedia</td>
+<td>Tersedia</td>
+</tr>
+<tr>
+<td><code>print</code></td>
+<td>Statement</td>
+<td>Function</td>
+</tr>
+<tr>
+<td>Pembagian <code>/</code></td>
+<td>Perilaku berbeda untuk integer</td>
+<td>Menghasilkan pembagian sebenarnya</td>
+</tr>
+<tr>
+<td>Unicode</td>
+<td>Dukungan lebih terbatas</td>
+<td>Unicode menjadi bagian penting</td>
+</tr>
+<tr>
+<td>Library modern</td>
+<td>Dukungan semakin terbatas</td>
+<td>Dukungan utama</td>
+</tr>
+<tr>
+<td>Proyek baru</td>
+<td>Tidak direkomendasikan</td>
+<td>Direkomendasikan</td>
+</tr>
+<tr>
+<td>Pembelajaran</td>
+<td>Tidak disarankan</td>
+<td>Pilihan utama</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-mengapa-python-3-menjadi-standar">9. Mengapa Python 3 Menjadi Standar?<a class="headerlink" href="#9-mengapa-python-3-menjadi-standar" title="Permanent link">&para;</a></h2>
+<p>Python 3 bukan hanya versi baru dari Python 2.</p>
+<p>Python 3 dirancang untuk memperbaiki beberapa keputusan desain dan keterbatasan yang terdapat pada Python 2.</p>
+<p>Selain itu, Python 3 terus mendapatkan perkembangan dan fitur baru.</p>
+<p>Saat ini ekosistem Python modern seperti:</p>
+<ul>
+<li>Web Development</li>
+<li>Data Science</li>
+<li>Machine Learning</li>
+<li>Artificial Intelligence</li>
+<li>Automation</li>
+<li>Cybersecurity</li>
+</ul>
+<p>umumnya menggunakan Python 3.</p>
+<hr />
+<h2 id="10-apakah-perlu-belajar-python-2">10. Apakah Perlu Belajar Python 2?<a class="headerlink" href="#10-apakah-perlu-belajar-python-2" title="Permanent link">&para;</a></h2>
+<p>Untuk pemula, <strong>tidak perlu mempelajari Python 2</strong>.</p>
+<p>Fokuslah pada Python 3.</p>
+<p>Python 2 mungkin masih ditemukan ketika bekerja dengan sistem lama atau aplikasi legacy. Dalam kondisi tersebut, pemahaman mengenai Python 2 dapat membantu proses maintenance atau migrasi.</p>
+<p>Namun, untuk belajar pemrograman Python dari awal, mempelajari Python 2 justru dapat menimbulkan kebingungan karena terdapat perbedaan sintaks dan perilaku.</p>
+<hr />
+<h2 id="11-bagaimana-jika-menemukan-tutorial-python-2">11. Bagaimana Jika Menemukan Tutorial Python 2?<a class="headerlink" href="#11-bagaimana-jika-menemukan-tutorial-python-2" title="Permanent link">&para;</a></h2>
+<p>Ketika belajar dari internet, buku lama, atau video tutorial, kita mungkin menemukan contoh kode yang menggunakan Python 2.</p>
+<p>Jangan langsung menganggap contoh tersebut salah.</p>
+<p>Perhatikan terlebih dahulu versi Python yang digunakan oleh tutorial tersebut.</p>
+<p>Misalnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">print</span> <span class="s2">"Hello World"</span>
+</span></code></pre></div>
+<p>Jika kode tersebut berasal dari tutorial Python 2, maka sintaks tersebut memang valid untuk Python 2.</p>
+<p>Dalam Python 3, bentuk yang digunakan adalah:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello World"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Karena itu, selalu perhatikan <strong>versi Python</strong> ketika mengikuti tutorial atau membaca dokumentasi.</p>
+<hr />
+<h2 id="12-python-yang-digunakan-dalam-pembelajaran">12. Python yang Digunakan dalam Pembelajaran<a class="headerlink" href="#12-python-yang-digunakan-dalam-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Dalam pembelajaran ini, kita akan menggunakan <strong>Python 3</strong>.</p>
+<p>Hal ini karena:</p>
+<ul>
+<li>Python 3 merupakan versi modern Python.</li>
+<li>Python 2 sudah tidak mendapatkan dukungan resmi.</li>
+<li>Library modern berfokus pada Python 3.</li>
+<li>Framework modern menggunakan Python 3.</li>
+<li>Dokumentasi Python saat ini berfokus pada Python 3.</li>
+<li>Python 3 merupakan pilihan yang tepat untuk memulai belajar Python.</li>
+</ul>
+<p>Dengan menggunakan Python 3 sejak awal, kita dapat membangun fondasi yang relevan dengan ekosistem Python modern.</p>
+<hr />
+<h2 id="kesimpulan">Kesimpulan<a class="headerlink" href="#kesimpulan" title="Permanent link">&para;</a></h2>
+<p>Python 2 dan Python 3 merupakan dua generasi utama Python yang pernah digunakan secara luas.</p>
+<p>Python 2 memiliki sejarah penting dalam perkembangan Python, tetapi versi tersebut sudah mencapai <strong>End of Life</strong> sejak tahun 2020.</p>
+<p>Python 3 adalah versi yang digunakan untuk pengembangan Python modern.</p>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Python 2"] --&gt; n1["End of Life"] --&gt; n2["Tidak digunakan untuk proyek baru&lt;br/&gt;Python 3"] --&gt; n3["Aktif dikembangkan"] --&gt; n4["Ekosistem modern"] --&gt; n5["Pilihan untuk belajar Python"]</code></pre>
+<p>Jadi, jika Anda baru mulai belajar Python:</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Gunakan Python 3 dan fokus pada ekosistem Python modern.</strong></p>
+</div>
+<p>Memahami perbedaan Python 2 dan Python 3 tetap penting, terutama agar kita dapat mengenali kode lama ketika menemukannya dalam tutorial, dokumentasi lama, atau proyek legacy.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-python-dev-environment/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Python Environment">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Python Environment
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-install-python/" class="md-footer__link md-footer__link--next" aria-label="Next: Instalasi Python">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Instalasi Python
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.prune", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

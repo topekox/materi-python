@@ -1,0 +1,2122 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi belajar pemrograman Python.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-python/bab-17-generators/04-generator-performance/">
+      
+      
+        <link rel="prev" href="../03-generator-fun-yield-next/">
+      
+      
+        <link rel="next" href="../05-mekanisme-loop/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Generator Performance - Materi Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#generator-performance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi Python" class="md-header__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Generator Performance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi Python" class="md-nav__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar-lanjutan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-13-oop/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-Oriented Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-14-functional-programming/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-15-decorators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decorators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-16-error-handling/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Generators
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-iterable-iterator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iterable & Iterator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-generator-fun-yield-next/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generator Function, yield & next()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generator Performance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generator Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#performance-dan-kekuatan-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance dan Kekuatan Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generator-vs-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generator vs List
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generator vs List">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#menggunakan-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan List
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#efisiensi-penggunaan-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Efisiensi Penggunaan Memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dampak-pada-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dampak pada Resource
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perbandingan-konseptual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbandingan Konseptual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-generator-untuk-data-besar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Generator untuk Data Besar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-generator-penting-untuk-big-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Generator Penting untuk Big Data?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penggunaan-di-dunia-nyata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penggunaan di Dunia Nyata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generator-dan-library-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generator dan Library Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pola-dasar-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pola Dasar Generator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pola Dasar Generator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generator Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengonsumsi-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengonsumsi Generator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#catatan-tentang-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catatan tentang Performance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-mekanisme-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mekanisme Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-latihan-fibonacci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latihan: Deret Fibonacci
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-generator-expression-dan-yield-from/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generator Expression dan yield from
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-18-modules/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules dan Package
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-19-file-io/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File I/O
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-20-regex/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-21-machine-learning/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#performance-dan-kekuatan-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance dan Kekuatan Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generator-vs-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generator vs List
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generator vs List">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#menggunakan-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan List
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menggunakan-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menggunakan Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#efisiensi-penggunaan-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Efisiensi Penggunaan Memory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dampak-pada-resource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dampak pada Resource
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perbandingan-konseptual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbandingan Konseptual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-generator-untuk-data-besar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh Generator untuk Data Besar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mengapa-generator-penting-untuk-big-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa Generator Penting untuk Big Data?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penggunaan-di-dunia-nyata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penggunaan di Dunia Nyata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generator-dan-library-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generator dan Library Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pola-dasar-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pola Dasar Generator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pola Dasar Generator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generator-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generator Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengonsumsi-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengonsumsi Generator
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#catatan-tentang-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catatan tentang Performance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Generators
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="generator-performance">Generator Performance<a class="headerlink" href="#generator-performance" title="Permanent link">&para;</a></h1>
+<h2 id="performance-dan-kekuatan-generator">Performance dan Kekuatan Generator<a class="headerlink" href="#performance-dan-kekuatan-generator" title="Permanent link">&para;</a></h2>
+<p>Pada materi sebelumnya, kita telah mempelajari bahwa generator menghasilkan nilai secara bertahap menggunakan <code>yield</code>.</p>
+<p>Salah satu alasan utama generator banyak digunakan adalah kemampuannya dalam menangani data berukuran besar tanpa harus membuat seluruh data tersebut tersedia di memory sekaligus.</p>
+<p>Konsep ini menjadi semakin penting ketika program harus melakukan pemrosesan terhadap jutaan atau bahkan lebih banyak data.</p>
+<h2 id="generator-vs-list">Generator vs List<a class="headerlink" href="#generator-vs-list" title="Permanent link">&para;</a></h2>
+<p>Untuk memahami keuntungan generator, kita dapat membandingkannya dengan pendekatan menggunakan <code>list</code>.</p>
+<h3 id="menggunakan-list">Menggunakan List<a class="headerlink" href="#menggunakan-list" title="Permanent link">&para;</a></h3>
+<p>Ketika data dibuat menjadi <code>list</code>, seluruh elemen akan tersedia sekaligus di memory.</p>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data dalam jumlah besar"] --&gt; n1["Membuat seluruh data"] --&gt; n2["Menyimpan seluruh data di RAM"] --&gt; n3["Memproses data"]</code></pre>
+<p>Misalnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">process_list</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">numbers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">))</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">number</span> <span class="o">*</span> <span class="mi">2</span>
+</span></code></pre></div>
+<p>Pada pendekatan tersebut, <code>range()</code> terlebih dahulu dikonversi menjadi <code>list</code>.</p>
+<p>Akibatnya, seluruh elemen harus disimpan di memory sebelum proses berikutnya dilakukan.</p>
+<h2 id="menggunakan-generator">Menggunakan Generator<a class="headerlink" href="#menggunakan-generator" title="Permanent link">&para;</a></h2>
+<p>Dengan generator, data dapat diproses satu per satu tanpa harus membuat seluruh sequence menjadi <code>list</code>.</p>
+<p>Contohnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_generator</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="k">yield</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">5</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">my_generator</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">):</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">pass</span>
+</span></code></pre></div>
+<p>Nilai dihasilkan secara bertahap:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Nilai 1"] --&gt; n1["Diproses"] --&gt; n2["Nilai 2"] --&gt; n3["Diproses"] --&gt; n4["Nilai 3"] --&gt; n5["Diproses"] --&gt; n6["..."]</code></pre>
+<p>Program tidak perlu membuat list berisi seluruh hasil sebelum proses dimulai.</p>
+<h2 id="efisiensi-penggunaan-memory">Efisiensi Penggunaan Memory<a class="headerlink" href="#efisiensi-penggunaan-memory" title="Permanent link">&para;</a></h2>
+<p>Perbedaan yang paling penting antara list dan generator terdapat pada penggunaan memory.</p>
+<p>Dengan list:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1.000.000 data
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>       ↓
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Semua berada di memory
+</span></code></pre></div>
+<p>Sedangkan dengan generator:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data"] --&gt; n1["Ambil satu nilai"] --&gt; n2["Proses"] --&gt; n3["Ambil nilai berikutnya"] --&gt; n4["Proses"] --&gt; n5["..."]</code></pre>
+<p>Generator mempertahankan state proses dan menghasilkan nilai berikutnya ketika dibutuhkan.</p>
+<p>Pendekatan ini sangat membantu ketika sequence yang diproses berukuran besar.</p>
+<h2 id="dampak-pada-resource">Dampak pada Resource<a class="headerlink" href="#dampak-pada-resource" title="Permanent link">&para;</a></h2>
+<p>Membuat list dengan jumlah elemen yang sangat besar dapat membutuhkan resource yang besar pula.</p>
+<p>Jika jumlah data melebihi kapasitas memory yang tersedia, program dapat mengalami masalah seperti:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Memory usage meningkat"] --&gt; n1["Resource tidak mencukupi"] --&gt; n2["Program dapat dihentikan"]</code></pre>
+<p>Pada kondisi ekstrem, proses dapat mengalami <code>crash</code> atau dihentikan oleh sistem.</p>
+<p>Generator dapat mengurangi kebutuhan memory karena tidak perlu menyimpan seluruh sequence hasil sekaligus.</p>
+<h2 id="performance-generator">Performance Generator<a class="headerlink" href="#performance-generator" title="Permanent link">&para;</a></h2>
+<p>Selain penggunaan memory, generator juga dapat memberikan keuntungan pada alur pemrosesan.</p>
+<p>Dengan generator, program dapat mulai memproses data segera setelah nilai pertama tersedia.</p>
+<p>Sedangkan pendekatan yang membuat list terlebih dahulu memiliki tahap tambahan:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Buat seluruh list"] --&gt; n1["Selesai membuat list"] --&gt; n2["Mulai memproses data"]</code></pre>
+<p>Generator:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Hasilkan nilai pertama"] --&gt; n1["Langsung proses"] --&gt; n2["Hasilkan nilai berikutnya"] --&gt; n3["Langsung proses"]</code></pre>
+<p>Dengan demikian, generator cocok untuk proses yang memungkinkan data diproses secara bertahap.</p>
+<h2 id="perbandingan-konseptual">Perbandingan Konseptual<a class="headerlink" href="#perbandingan-konseptual" title="Permanent link">&para;</a></h2>
+<p>Perbandingan sederhana antara keduanya:</p>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>List</th>
+<th>Generator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cara menghasilkan data</td>
+<td>Seluruh data dibuat</td>
+<td>Data dihasilkan bertahap</td>
+</tr>
+<tr>
+<td>Penggunaan memory</td>
+<td>Dapat besar</td>
+<td>Lebih efisien untuk sequence besar</td>
+</tr>
+<tr>
+<td>Pemrosesan</td>
+<td>Setelah data tersedia</td>
+<td>Dapat dimulai sejak nilai tersedia</td>
+</tr>
+<tr>
+<td>Cocok untuk</td>
+<td>Data kecil atau seluruh data dibutuhkan</td>
+<td>Data besar atau pemrosesan bertahap</td>
+</tr>
+<tr>
+<td>Penyimpanan hasil</td>
+<td>Seluruh hasil dapat disimpan</td>
+<td>Nilai dihasilkan ketika diperlukan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contoh-generator-untuk-data-besar">Contoh Generator untuk Data Besar<a class="headerlink" href="#contoh-generator-untuk-data-besar" title="Permanent link">&para;</a></h2>
+<p>Generator dapat digunakan untuk menghasilkan data dalam jumlah besar.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_generator</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="k">yield</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">5</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">my_generator</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">):</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="c1"># Memproses item satu per satu</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="k">pass</span>
+</span></code></pre></div>
+<p>Meskipun generator digunakan untuk menghasilkan satu juta nilai, program tidak perlu membuat list yang berisi satu juta hasil tersebut sekaligus.</p>
+<p>Nilai diproses secara bertahap selama iterasi.</p>
+<h2 id="mengapa-generator-penting-untuk-big-data">Mengapa Generator Penting untuk Big Data?<a class="headerlink" href="#mengapa-generator-penting-untuk-big-data" title="Permanent link">&para;</a></h2>
+<p>Ketika jumlah data semakin besar, strategi pengelolaan resource menjadi semakin penting.</p>
+<p>Misalnya:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Data kecil"] --&gt; n1["List masih praktis&lt;br/&gt;Data besar"] --&gt; n2["Memory menjadi perhatian&lt;br/&gt;Data sangat besar"] --&gt; n3["Pemrosesan bertahap diperlukan"] --&gt; n4["Generator dapat menjadi pilihan"]</code></pre>
+<p>Karena itu, generator menjadi konsep penting dalam pemrosesan data berskala besar.</p>
+<p>Generator memungkinkan program bekerja dengan sequence panjang tanpa harus selalu memuat seluruh data ke memory.</p>
+<h2 id="penggunaan-di-dunia-nyata">Penggunaan di Dunia Nyata<a class="headerlink" href="#penggunaan-di-dunia-nyata" title="Permanent link">&para;</a></h2>
+<p>Konsep pemrosesan data secara bertahap banyak digunakan dalam aplikasi yang menangani data dalam jumlah besar.</p>
+<p>Contohnya:</p>
+<ul>
+<li>Pemrosesan dataset besar.</li>
+<li>Membaca data secara bertahap.</li>
+<li>Pemrosesan file berukuran besar.</li>
+<li>Data processing pipeline.</li>
+<li>Streaming data.</li>
+<li>Pemrosesan sequence yang panjang.</li>
+</ul>
+<p>Pada skala industri, efisiensi penggunaan resource menjadi semakin penting karena aplikasi dapat memproses data dalam jumlah yang sangat besar.</p>
+<h2 id="generator-dan-library-python">Generator dan Library Python<a class="headerlink" href="#generator-dan-library-python" title="Permanent link">&para;</a></h2>
+<p>Konsep generator juga banyak digunakan dalam ekosistem Python.</p>
+<p>Berbagai library menggunakan pendekatan iterable, iterator, dan generator untuk menghasilkan atau memproses data secara bertahap.</p>
+<p>Hal tersebut memungkinkan programmer bekerja dengan data tanpa selalu harus menyimpan seluruh hasil di memory.</p>
+<p>Karena itu, memahami generator tidak hanya berguna ketika membuat generator sendiri, tetapi juga membantu memahami bagaimana berbagai library Python bekerja.</p>
+<h2 id="pola-dasar-generator">Pola Dasar Generator<a class="headerlink" href="#pola-dasar-generator" title="Permanent link">&para;</a></h2>
+<p>Pola dasar generator dapat diringkas sebagai berikut:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_generator</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">yield</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">5</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">my_generator</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">):</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="k">pass</span>
+</span></code></pre></div>
+<p>Terdapat dua bagian utama:</p>
+<h3 id="generator-function">Generator Function<a class="headerlink" href="#generator-function" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_generator</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        <span class="k">yield</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">5</span>
+</span></code></pre></div>
+<p>Function tersebut menggunakan <code>yield</code> sehingga menghasilkan generator.</p>
+<h3 id="mengonsumsi-generator">Mengonsumsi Generator<a class="headerlink" href="#mengonsumsi-generator" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">my_generator</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">pass</span>
+</span></code></pre></div>
+<p>Generator kemudian dikonsumsi menggunakan perulangan.</p>
+<p>Nilai dihasilkan satu per satu selama proses iterasi.</p>
+<h2 id="catatan-tentang-performance">Catatan tentang Performance<a class="headerlink" href="#catatan-tentang-performance" title="Permanent link">&para;</a></h2>
+<p>Generator tidak selalu berarti <strong>lebih cepat</strong> dalam semua situasi.</p>
+<p>Keuntungan utama generator adalah <strong>efisiensi memory dan kemampuan melakukan lazy evaluation</strong>.</p>
+<p>Kecepatan eksekusi sangat bergantung pada jenis proses, ukuran data, operasi yang dilakukan, serta bagaimana program membandingkan kedua pendekatan tersebut.</p>
+<p>Oleh karena itu, jika ingin mengetahui performa secara pasti, lakukan pengukuran menggunakan benchmark pada kasus nyata.</p>
+<h2 id="kesimpulan">Kesimpulan<a class="headerlink" href="#kesimpulan" title="Permanent link">&para;</a></h2>
+<p>Generator memiliki kekuatan utama dalam kemampuan menghasilkan data secara bertahap.</p>
+<p>Ketika dibandingkan dengan pendekatan menggunakan list:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["List"] --&gt; n1["Buat semua data"] --&gt; n2["Simpan semua data"] --&gt; n3["Proses&lt;br/&gt;Generator"] --&gt; n4["Hasilkan data"] --&gt; n5["Proses"] --&gt; n6["Hasilkan data berikutnya"] --&gt; n7["Proses kembali"]</code></pre>
+<p>Pendekatan generator dapat memberikan keuntungan besar ketika bekerja dengan data dalam jumlah besar karena tidak perlu menyimpan seluruh sequence sekaligus.</p>
+<p>Konsep penting yang perlu diingat:</p>
+<ul>
+<li>Generator menghasilkan nilai secara bertahap.</li>
+<li>Generator menggunakan lazy evaluation.</li>
+<li>Generator dapat mengurangi penggunaan memory.</li>
+<li>Generator memungkinkan proses dimulai sebelum seluruh data tersedia.</li>
+<li>Generator sangat berguna untuk pemrosesan data berukuran besar.</li>
+<li>Generator tidak selalu lebih cepat; performa perlu diukur berdasarkan kasus penggunaan.</li>
+</ul>
+<p>Dengan memahami karakteristik tersebut, generator dapat menjadi salah satu teknik penting untuk membangun program Python yang lebih efisien dalam menangani data berskala besar.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-generator-fun-yield-next/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Generator Function, yield &amp; next()">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Generator Function, yield & next()
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-mekanisme-loop/" class="md-footer__link md-footer__link--next" aria-label="Next: Mekanisme Loop">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Mekanisme Loop
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.prune", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

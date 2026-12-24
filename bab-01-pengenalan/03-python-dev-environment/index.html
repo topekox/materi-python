@@ -1,0 +1,2728 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi belajar pemrograman Python.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-python/bab-01-pengenalan/03-python-dev-environment/">
+      
+      
+        <link rel="prev" href="../02-cara-kerja-python/">
+      
+      
+        <link rel="next" href="../04-python-2-vs-3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Python Environment - Materi Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-environment" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi Python" class="md-header__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python Environment
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi Python" class="md-nav__button md-logo" aria-label="Materi Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../python-dasar/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python Dasar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pengenalan Python
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pengenalan Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-konsep-dasar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Konsep Dasar Pemrograman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-cara-kerja-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cara Kerja Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Environment
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#memulai-pemrograman-python-dan-lingkungan-kerja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memulai Pemrograman Python dan Lingkungan Kerja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-menjalankan-python-tanpa-instalasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Menjalankan Python Tanpa Instalasi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Menjalankan Python Tanpa Instalasi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keuntungan-online-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keuntungan Online Interpreter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keuntungan Online Interpreter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tidak-perlu-instalasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tidak Perlu Instalasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dapat-digunakan-dari-berbagai-perangkat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dapat Digunakan dari Berbagai Perangkat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengurangi-masalah-konfigurasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengurangi Masalah Konfigurasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penyimpanan-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penyimpanan Online
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-python-repl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Python REPL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-lingkungan-kerja-profesional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Lingkungan Kerja Profesional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-terminal-atau-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Terminal atau Command Line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-code-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Code Editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. IDE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-jupyter-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Jupyter Notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-perbandingan-lingkungan-kerja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Perbandingan Lingkungan Kerja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-haruskah-langsung-menggunakan-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Haruskah Langsung Menggunakan IDE?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-memilih-lingkungan-kerja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Memilih Lingkungan Kerja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-python-2-vs-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python 2 vs Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-install-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalasi Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-input-dan-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input dan Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-02-tipe-data-angka/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipe Data dan Angka
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-03-variabel-ekspresi/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variabel dan Ekspresi
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-04-string/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    String
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-05-boolean-komentar/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boolean, Komentar, dan Latihan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-06-list/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    List
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-07-dictionary/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dictionary
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-08-tuple-set/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuple dan Set
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../python-dasar-lanjutan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Dasar Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-13-oop/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-Oriented Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-14-functional-programming/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Programming
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-15-decorators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decorators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-16-error-handling/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-17-generators/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-18-modules/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules dan Package
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-19-file-io/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File I/O
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-20-regex/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regular Expressions
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../bab-21-machine-learning/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#memulai-pemrograman-python-dan-lingkungan-kerja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memulai Pemrograman Python dan Lingkungan Kerja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-menjalankan-python-tanpa-instalasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Menjalankan Python Tanpa Instalasi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Menjalankan Python Tanpa Instalasi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keuntungan-online-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keuntungan Online Interpreter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keuntungan Online Interpreter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tidak-perlu-instalasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tidak Perlu Instalasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dapat-digunakan-dari-berbagai-perangkat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dapat Digunakan dari Berbagai Perangkat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengurangi-masalah-konfigurasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengurangi Masalah Konfigurasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penyimpanan-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penyimpanan Online
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-python-repl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Python REPL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-lingkungan-kerja-profesional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Lingkungan Kerja Profesional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-terminal-atau-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Terminal atau Command Line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-code-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Code Editor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. IDE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-jupyter-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Jupyter Notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-perbandingan-lingkungan-kerja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Perbandingan Lingkungan Kerja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-haruskah-langsung-menggunakan-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Haruskah Langsung Menggunakan IDE?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-memilih-lingkungan-kerja" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Memilih Lingkungan Kerja
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesimpulan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesimpulan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../python-dasar/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Python Dasar
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Pengenalan Python
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="python-environment">Python Environment<a class="headerlink" href="#python-environment" title="Permanent link">&para;</a></h1>
+<h2 id="memulai-pemrograman-python-dan-lingkungan-kerja">Memulai Pemrograman Python dan Lingkungan Kerja<a class="headerlink" href="#memulai-pemrograman-python-dan-lingkungan-kerja" title="Permanent link">&para;</a></h2>
+<p>Setelah memahami bagaimana Python bekerja, langkah berikutnya adalah mulai berinteraksi dengan Python dan mengenal lingkungan kerja yang biasa digunakan oleh programmer.</p>
+<p>Lingkungan kerja atau <strong>Developer Environment</strong> adalah kumpulan alat yang digunakan untuk menulis, menjalankan, menguji, dan mengelola program.</p>
+<p>Sebagai pemula, kita tidak harus langsung menggunakan lingkungan pengembangan yang kompleks. Kita dapat memulai dari cara yang paling sederhana, kemudian secara bertahap menggunakan tools yang lebih lengkap sesuai kebutuhan.</p>
+<hr />
+<h2 id="1-menjalankan-python-tanpa-instalasi">1. Menjalankan Python Tanpa Instalasi<a class="headerlink" href="#1-menjalankan-python-tanpa-instalasi" title="Permanent link">&para;</a></h2>
+<p>Salah satu cara termudah untuk mulai belajar Python adalah menggunakan <strong>online interpreter</strong> atau lingkungan pemrograman berbasis web.</p>
+<p>Dengan cara ini, kita dapat menulis dan menjalankan kode Python langsung melalui browser tanpa perlu melakukan instalasi Python di komputer.</p>
+<p>Beberapa platform online yang dapat digunakan antara lain:</p>
+<ul>
+<li><strong>Replit</strong></li>
+<li><strong>Glot.io</strong></li>
+<li>Platform pembelajaran Python berbasis web lainnya</li>
+</ul>
+<h3 id="keuntungan-online-interpreter">Keuntungan Online Interpreter<a class="headerlink" href="#keuntungan-online-interpreter" title="Permanent link">&para;</a></h3>
+<p>Menggunakan lingkungan online memiliki beberapa keuntungan bagi pemula.</p>
+<h4 id="tidak-perlu-instalasi">Tidak Perlu Instalasi<a class="headerlink" href="#tidak-perlu-instalasi" title="Permanent link">&para;</a></h4>
+<p>Kita tidak perlu melakukan instalasi Python atau melakukan konfigurasi lingkungan pemrograman terlebih dahulu.</p>
+<p>Cukup membuka browser dan menggunakan platform yang tersedia.</p>
+<h4 id="dapat-digunakan-dari-berbagai-perangkat">Dapat Digunakan dari Berbagai Perangkat<a class="headerlink" href="#dapat-digunakan-dari-berbagai-perangkat" title="Permanent link">&para;</a></h4>
+<p>Selama memiliki browser dan koneksi internet, lingkungan pemrograman online dapat digunakan dari berbagai perangkat seperti:</p>
+<ul>
+<li>Windows</li>
+<li>Linux</li>
+<li>macOS</li>
+<li>Chromebook</li>
+<li>Tablet</li>
+<li>Smartphone</li>
+</ul>
+<h4 id="mengurangi-masalah-konfigurasi">Mengurangi Masalah Konfigurasi<a class="headerlink" href="#mengurangi-masalah-konfigurasi" title="Permanent link">&para;</a></h4>
+<p>Pada tahap awal belajar, masalah instalasi dan konfigurasi terkadang dapat mengganggu proses pembelajaran.</p>
+<p>Dengan menggunakan online interpreter, kita dapat langsung fokus mempelajari konsep Python.</p>
+<h4 id="penyimpanan-online">Penyimpanan Online<a class="headerlink" href="#penyimpanan-online" title="Permanent link">&para;</a></h4>
+<p>Beberapa platform menyediakan penyimpanan proyek secara online sehingga kode yang dibuat dapat disimpan dan diakses kembali.</p>
+<hr />
+<h2 id="2-python-repl">2. Python REPL<a class="headerlink" href="#2-python-repl" title="Permanent link">&para;</a></h2>
+<p>Selain menggunakan editor kode, Python juga menyediakan lingkungan interaktif yang dikenal sebagai <strong>REPL</strong>.</p>
+<p>REPL merupakan singkatan dari:</p>
+<p><strong>Read → Evaluate → Print → Loop</strong></p>
+<p>REPL memungkinkan kita menjalankan perintah Python secara interaktif.</p>
+<p>Ketika sebuah perintah diberikan, Python akan membacanya, menjalankannya, menampilkan hasilnya, kemudian menunggu perintah berikutnya.</p>
+<p>Secara sederhana:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Read"] --&gt; n1["Evaluate"] --&gt; n2["Print"] --&gt; n3["Loop"] --&gt; n4["Read kembali"]</code></pre>
+<p>REPL sangat berguna untuk:</p>
+<ul>
+<li>Mencoba sintaks Python.</li>
+<li>Bereksperimen dengan kode sederhana.</li>
+<li>Memahami perilaku suatu fungsi atau operasi.</li>
+<li>Menguji ide dengan cepat.</li>
+</ul>
+<p>Namun, untuk membuat aplikasi yang lebih besar, biasanya kita membutuhkan editor atau IDE agar kode dapat dikelola dengan lebih baik.</p>
+<hr />
+<h2 id="3-lingkungan-kerja-profesional">3. Lingkungan Kerja Profesional<a class="headerlink" href="#3-lingkungan-kerja-profesional" title="Permanent link">&para;</a></h2>
+<p>Dalam pengembangan perangkat lunak profesional, programmer biasanya menggunakan berbagai tools sesuai dengan kebutuhan proyek.</p>
+<p>Tidak ada satu tools yang selalu paling baik untuk semua kondisi.</p>
+<p>Pemilihan tools biasanya bergantung pada:</p>
+<ul>
+<li>Jenis proyek.</li>
+<li>Ukuran proyek.</li>
+<li>Teknologi yang digunakan.</li>
+<li>Kebutuhan tim.</li>
+<li>Preferensi programmer.</li>
+</ul>
+<p>Beberapa tools yang umum digunakan dalam pengembangan Python antara lain:</p>
+<ol>
+<li><strong>Terminal / Command Line</strong></li>
+<li><strong>Code Editor</strong></li>
+<li><strong>IDE</strong></li>
+<li><strong>Jupyter Notebook</strong></li>
+</ol>
+<hr />
+<h2 id="4-terminal-atau-command-line">4. Terminal atau Command Line<a class="headerlink" href="#4-terminal-atau-command-line" title="Permanent link">&para;</a></h2>
+<p><strong>Terminal</strong> atau <strong>Command Line Interface (CLI)</strong> merupakan salah satu alat penting bagi programmer.</p>
+<p>Terminal memungkinkan kita berinteraksi dengan sistem menggunakan perintah teks.</p>
+<p>Dalam pengembangan Python, terminal dapat digunakan untuk:</p>
+<ul>
+<li>Menjalankan program Python.</li>
+<li>Menjalankan Python REPL.</li>
+<li>Menginstal package.</li>
+<li>Menjalankan tools pengembangan.</li>
+<li>Mengelola project.</li>
+<li>Menjalankan automated test.</li>
+<li>Menjalankan berbagai perintah lainnya.</li>
+</ul>
+<p>Contoh menjalankan program Python melalui terminal:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python program.py
+</span></code></pre></div>
+<p>Terminal sangat penting untuk dipahami karena banyak tools dan workflow pengembangan modern menggunakan command line.</p>
+<hr />
+<h2 id="5-code-editor">5. Code Editor<a class="headerlink" href="#5-code-editor" title="Permanent link">&para;</a></h2>
+<p><strong>Code editor</strong> adalah aplikasi yang digunakan untuk menulis dan mengedit kode program.</p>
+<p>Code editor biasanya lebih sederhana dibandingkan IDE, tetapi tetap menyediakan berbagai fitur yang membantu programmer.</p>
+<p>Beberapa contoh code editor yang populer:</p>
+<ul>
+<li><strong>Visual Studio Code</strong></li>
+<li><strong>Sublime Text</strong></li>
+<li><strong>Vim</strong></li>
+<li><strong>Neovim</strong></li>
+</ul>
+<p>Code editor biasanya menyediakan fitur seperti:</p>
+<ul>
+<li>Syntax highlighting.</li>
+<li>Code completion.</li>
+<li>File management.</li>
+<li>Extension atau plugin.</li>
+<li>Integrasi dengan Git.</li>
+<li>Terminal terintegrasi.</li>
+</ul>
+<p>Code editor sangat cocok digunakan untuk menulis script maupun mengembangkan berbagai jenis proyek.</p>
+<hr />
+<h2 id="6-ide">6. IDE<a class="headerlink" href="#6-ide" title="Permanent link">&para;</a></h2>
+<p><strong>IDE</strong> merupakan singkatan dari <strong>Integrated Development Environment</strong>.</p>
+<p>IDE adalah lingkungan pengembangan yang menggabungkan berbagai tools pemrograman dalam satu aplikasi.</p>
+<p>Beberapa IDE yang populer untuk Python antara lain:</p>
+<ul>
+<li><strong>PyCharm</strong></li>
+<li><strong>Spyder</strong></li>
+</ul>
+<p>IDE biasanya menyediakan fitur yang lebih lengkap dibandingkan code editor biasa.</p>
+<p>Beberapa fitur yang umum tersedia antara lain:</p>
+<ul>
+<li>Code completion.</li>
+<li>Debugging.</li>
+<li>Testing.</li>
+<li>Project management.</li>
+<li>Code navigation.</li>
+<li>Refactoring.</li>
+<li>Integrasi dengan version control.</li>
+<li>Pengelolaan environment.</li>
+</ul>
+<p>IDE sangat membantu ketika kita mengerjakan proyek yang lebih besar dan kompleks.</p>
+<hr />
+<h2 id="7-jupyter-notebook">7. Jupyter Notebook<a class="headerlink" href="#7-jupyter-notebook" title="Permanent link">&para;</a></h2>
+<p><strong>Jupyter Notebook</strong> merupakan lingkungan interaktif yang banyak digunakan dalam bidang:</p>
+<ul>
+<li>Data Science.</li>
+<li>Data Analysis.</li>
+<li>Machine Learning.</li>
+<li>Scientific Computing.</li>
+</ul>
+<p>Jupyter Notebook memiliki pendekatan yang berbeda dibandingkan editor kode biasa.</p>
+<p>Kita dapat menggabungkan:</p>
+<ul>
+<li>Kode program.</li>
+<li>Teks penjelasan.</li>
+<li>Rumus.</li>
+<li>Tabel.</li>
+<li>Visualisasi.</li>
+<li>Hasil eksekusi.</li>
+</ul>
+<p>Semua dapat ditampilkan dalam satu dokumen interaktif.</p>
+<p>Contohnya, kita dapat menulis penjelasan mengenai sebuah analisis data, kemudian menjalankan kode Python di bawahnya dan langsung melihat hasilnya.</p>
+<p>Karena karakteristik tersebut, Jupyter Notebook sangat populer dalam dunia <strong>Data Science</strong> dan <strong>Machine Learning</strong>.</p>
+<hr />
+<h2 id="8-perbandingan-lingkungan-kerja">8. Perbandingan Lingkungan Kerja<a class="headerlink" href="#8-perbandingan-lingkungan-kerja" title="Permanent link">&para;</a></h2>
+<p>Setiap tools memiliki tujuan dan karakteristik yang berbeda.</p>
+<table>
+<thead>
+<tr>
+<th>Tools</th>
+<th>Kegunaan Utama</th>
+<th>Cocok Untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online Interpreter</td>
+<td>Menjalankan Python melalui browser</td>
+<td>Pemula</td>
+</tr>
+<tr>
+<td>Python REPL</td>
+<td>Eksperimen kode secara interaktif</td>
+<td>Belajar dan testing sederhana</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>Menjalankan program dan berbagai perintah</td>
+<td>Semua level programmer</td>
+</tr>
+<tr>
+<td>Code Editor</td>
+<td>Menulis dan mengelola kode</td>
+<td>Script dan aplikasi</td>
+</tr>
+<tr>
+<td>IDE</td>
+<td>Pengembangan proyek secara lengkap</td>
+<td>Proyek menengah hingga besar</td>
+</tr>
+<tr>
+<td>Jupyter Notebook</td>
+<td>Kode dan analisis interaktif</td>
+<td>Data Science dan Machine Learning</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-haruskah-langsung-menggunakan-ide">9. Haruskah Langsung Menggunakan IDE?<a class="headerlink" href="#9-haruskah-langsung-menggunakan-ide" title="Permanent link">&para;</a></h2>
+<p>Tidak.</p>
+<p>Ketika baru belajar Python, kita tidak perlu langsung menggunakan tools yang paling kompleks.</p>
+<p>Justru lebih baik memahami konsep Python terlebih dahulu.</p>
+<p>Kita dapat memulai dengan:</p>
+<pre class="mermaid"><code>flowchart TD
+    n0["Online Interpreter"] --&gt; n1["Python REPL"] --&gt; n2["Code Editor"] --&gt; n3["IDE / Tools Khusus"]</code></pre>
+<p>Urutan tersebut bukan aturan wajib. Kita dapat memilih tools sesuai kebutuhan dan kenyamanan.</p>
+<p>Yang paling penting adalah memahami <strong>Python dan konsep pemrogramannya</strong>, bukan sekadar menguasai tools yang digunakan untuk menulis kode.</p>
+<hr />
+<h2 id="10-memilih-lingkungan-kerja">10. Memilih Lingkungan Kerja<a class="headerlink" href="#10-memilih-lingkungan-kerja" title="Permanent link">&para;</a></h2>
+<p>Tidak ada satu lingkungan kerja yang cocok untuk semua programmer.</p>
+<p>Sebagai contoh:</p>
+<ul>
+<li>Untuk belajar dasar Python, <strong>online interpreter</strong> sudah cukup.</li>
+<li>Untuk mencoba kode dengan cepat, <strong>Python REPL</strong> sangat praktis.</li>
+<li>Untuk membuat script atau aplikasi, <strong>code editor</strong> sangat fleksibel.</li>
+<li>Untuk proyek besar, <strong>IDE</strong> dapat memberikan banyak fitur yang membantu.</li>
+<li>Untuk analisis data dan eksperimen, <strong>Jupyter Notebook</strong> sangat populer.</li>
+</ul>
+<p>Seiring bertambahnya pengalaman, kita akan semakin memahami tools mana yang paling sesuai dengan kebutuhan.</p>
+<hr />
+<h2 id="kesimpulan">Kesimpulan<a class="headerlink" href="#kesimpulan" title="Permanent link">&para;</a></h2>
+<p>Untuk mulai belajar Python, kita tidak harus langsung melakukan setup yang kompleks.</p>
+<p>Kita dapat memulai dengan menggunakan <strong>online interpreter</strong> sehingga dapat langsung menulis dan menjalankan kode Python.</p>
+<p>Setelah mulai terbiasa, kita dapat mengenal berbagai lingkungan kerja yang digunakan oleh programmer, seperti:</p>
+<ul>
+<li><strong>Terminal / Command Line</strong></li>
+<li><strong>Code Editor</strong></li>
+<li><strong>IDE</strong></li>
+<li><strong>Jupyter Notebook</strong></li>
+</ul>
+<p>Masing-masing memiliki tujuan dan kelebihan yang berbeda.</p>
+<p>Yang perlu diingat adalah:</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Tools hanyalah alat. Hal yang paling penting dalam belajar pemrograman adalah memahami konsep dan cara berpikir dalam memecahkan masalah.</strong></p>
+</div>
+<p>Setelah memahami konsep dasar Python, kita dapat memilih dan menggunakan lingkungan kerja yang paling sesuai dengan kebutuhan.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../02-cara-kerja-python/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Cara Kerja Python">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Cara Kerja Python
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04-python-2-vs-3/" class="md-footer__link md-footer__link--next" aria-label="Next: Python 2 vs Python 3">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Python 2 vs Python 3
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.prune", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

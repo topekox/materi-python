@@ -7,7 +7,7 @@
 site_name: Materi Python
 site_description: Materi belajar pemrograman Python.
 # Canonical URL. For GitHub Pages: https://<user>.github.io/<repo>/
-site_url: https://topekox.github.io/materi-python/
+site_url: https://topekox.my.id/materi-python/
 
 # --- Theme (shared) --------------------------------------------------------
 theme:

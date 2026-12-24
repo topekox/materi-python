@@ -2,7 +2,7 @@
 
 Materi belajar pemrograman Python berbahasa Indonesia, mulai dari dasar sampai pengantar Machine Learning. Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) dan [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
-**Baca online:** https://topekox.github.io/materi-python/
+**Baca online:** https://topekox.my.id/materi-python/
 
 ## Daftar Materi
 

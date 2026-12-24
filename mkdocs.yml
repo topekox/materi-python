@@ -1,0 +1,342 @@
+# ---------------------------------------------------------------------------
+# Reusable MkDocs + Material template.
+# To start a new subject, edit: site identity, `nav`, and (optionally) palette.
+# ---------------------------------------------------------------------------
+
+# --- Site identity (EDIT PER SUBJECT) --------------------------------------
+site_name: Materi Python
+site_description: Materi belajar pemrograman Python.
+# Canonical URL. For GitHub Pages: https://<user>.github.io/<repo>/
+site_url: https://topekox.github.io/materi-python/
+
+# --- Theme (shared) --------------------------------------------------------
+theme:
+  name: material
+  language: en
+  font: false # system fonts; no Google Fonts request
+  features:
+    - navigation.prune
+    - navigation.indexes
+    - navigation.path # breadcrumbs
+    - navigation.footer # previous / next links
+    - navigation.top
+    - navigation.tracking
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  # Native three-state switcher: System -> Light -> Dark.
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: "Theme: system (click for light)"
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: "Theme: light (click for dark)"
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: "Theme: dark (click for system)"
+
+# --- Navigation (EDIT PER SUBJECT) -----------------------------------------
+nav:
+  - Home: index.md
+  - 'Python Dasar':
+      - python-dasar/index.md
+      - 'Pengenalan Python':
+          - bab-01-pengenalan/index.md
+          - 'Konsep Dasar Pemrograman': bab-01-pengenalan/01-konsep-dasar.md
+          - 'Cara Kerja Python': bab-01-pengenalan/02-cara-kerja-python.md
+          - 'Python Environment': bab-01-pengenalan/03-python-dev-environment.md
+          - 'Python 2 vs Python 3': bab-01-pengenalan/04-python-2-vs-3.md
+          - 'Instalasi Python': bab-01-pengenalan/05-install-python.md
+          - 'Input dan Output': bab-01-pengenalan/06-input-dan-output.md
+      - 'Tipe Data dan Angka':
+          - bab-02-tipe-data-angka/index.md
+          - 'Tipe Data': bab-02-tipe-data-angka/01-type-data.md
+          - 'Numbers & Operator Aritmatika': bab-02-tipe-data-angka/02-numbers.md
+          - 'Math Functions': bab-02-tipe-data-angka/03-math-functions.md
+          - 'Operator Precedence': bab-02-tipe-data-angka/04-operators-precedence.md
+          - 'Tipe Data Complex & Sistem Biner': bab-02-tipe-data-angka/05-complex-sistem-biner.md
+          - 'Ketelitian Float dan Module math': bab-02-tipe-data-angka/06-ketelitian-float-dan-module-math.md
+      - 'Variabel dan Ekspresi':
+          - bab-03-variabel-ekspresi/index.md
+          - 'Variables': bab-03-variabel-ekspresi/01-variables.md
+          - 'Expressions vs Statements': bab-03-variabel-ekspresi/02-expressions-statements.md
+          - 'Augmented Assignment Operator': bab-03-variabel-ekspresi/03-augmented-assignment-operator.md
+          - 'Multiple Assignment, Konstanta, dan Referensi': bab-03-variabel-ekspresi/04-multiple-assignment-konstanta-dan-referensi.md
+      - 'String':
+          - bab-04-string/index.md
+          - 'String': bab-04-string/01-string.md
+          - 'String Concatenation': bab-04-string/02-string-concatenation.md
+          - 'Type Conversion': bab-04-string/03-type-conversion.md
+          - 'Escape Sequences': bab-04-string/04-escape-sequences.md
+          - 'Formatted Strings': bab-04-string/05-formatted-strings.md
+          - 'String Indexes & String Slicing': bab-04-string/06-string-indexes.md
+          - 'String Immutability': bab-04-string/07-string-immutability.md
+          - 'Built-in Functions & String Methods': bab-04-string/08-built-in-functions-string-methods.md
+          - 'Split, Join, Strip, dan Format Angka': bab-04-string/09-split-join-strip-dan-format-angka.md
+      - 'Boolean, Komentar, dan Latihan':
+          - bab-05-boolean-komentar/index.md
+          - 'Boolean': bab-05-boolean-komentar/01-boolean.md
+          - 'Komentar': bab-05-boolean-komentar/02-komentar.md
+          - 'Latihan: Password Checker': bab-05-boolean-komentar/03-latihan-password-checker.md
+          - 'Perbandingan Berantai, any(), dan all()': bab-05-boolean-komentar/04-perbandingan-berantai-any-dan-all.md
+      - 'List':
+          - bab-06-list/index.md
+          - 'List': bab-06-list/01-list.md
+          - 'List Slicing': bab-06-list/02-list-slicing.md
+          - 'Matrix': bab-06-list/03-matrix.md
+          - 'List Methods - Menambahkan & Menghapus Elemen': bab-06-list/04-list-methods-1.md
+          - 'List Methods - Mencari & Memeriksa Elemen': bab-06-list/05-list-methods-2.md
+          - 'List Methods - Mengurutkan & Menyalin Elemen': bab-06-list/06-list-methods-3.md
+          - 'Common List Patterns': bab-06-list/07-common-list-patterns.md
+          - 'List Unpacking': bab-06-list/08-list-unpacking.md
+          - 'None': bab-06-list/09-none.md
+          - 'Menyalin List dan Sorting dengan key': bab-06-list/10-menyalin-list-dan-sorting-dengan-key.md
+      - 'Dictionary':
+          - bab-07-dictionary/index.md
+          - 'Dictionary': bab-07-dictionary/01-dictionary.md
+          - 'OrderedDict': bab-07-dictionary/02-ordereddict.md
+          - 'Dictionary vs List': bab-07-dictionary/03-dictionary-vs-list.md
+          - 'Dictionary Keys': bab-07-dictionary/04-dictionary-keys.md
+          - 'Dictionary Methods - Mengakses Data': bab-07-dictionary/05-dictionary-methods-1.md
+          - 'Dictionary Methods - Memeriksa, Menyalin & Memodifikasi Data': bab-07-dictionary/06-dictionary-methods-2.md
+          - 'setdefault, fromkeys, Merge, dan defaultdict': bab-07-dictionary/07-setdefault-fromkeys-merge-dan-defaultdict.md
+      - 'Tuple dan Set':
+          - bab-08-tuple-set/index.md
+          - 'Tuple': bab-08-tuple-set/01-tuple.md
+          - 'Tuple - Slicing, Unpacking & Methods': bab-08-tuple-set/02-tuple-slicing-unpacking-methods.md
+          - 'Set': bab-08-tuple-set/03-set.md
+          - 'Set Methods - Operasi Himpunan': bab-08-tuple-set/04-set-methods-operasi-himpunan.md
+          - 'frozenset dan namedtuple': bab-08-tuple-set/05-frozenset-dan-namedtuple.md
+  - 'Python Dasar Lanjutan':
+      - python-dasar-lanjutan/index.md
+      - 'Logika dan Percabangan':
+          - bab-09-logika-kondisi/index.md
+          - 'Conditional Logic': bab-09-logika-kondisi/01-conditional-logic.md
+          - 'Indentation': bab-09-logika-kondisi/02-indentation.md
+          - 'Truthy & Falsy': bab-09-logika-kondisi/03-truthy-falsy.md
+          - 'Ternary Operator': bab-09-logika-kondisi/04-ternary-operator.md
+          - 'Short Circuiting': bab-09-logika-kondisi/05-short-circuiting.md
+          - 'Logical Operators': bab-09-logika-kondisi/06-logical-operators.md
+          - 'Operator is vs ==': bab-09-logika-kondisi/07-perbedaan-is-sama-dengan.md
+          - 'Match Case': bab-09-logika-kondisi/08-match-case.md
+      - 'Perulangan':
+          - bab-10-perulangan/index.md
+          - 'For Loops': bab-10-perulangan/01-for-loops.md
+          - 'Iterables': bab-10-perulangan/02-iterables.md
+          - 'Latihan: Counter / Sum List': bab-10-perulangan/03-latihan-counter-sum-list.md
+          - 'Range': bab-10-perulangan/04-range.md
+          - 'Enumerate': bab-10-perulangan/05-enumerate.md
+          - 'While Loops': bab-10-perulangan/06-while-loops.md
+          - 'For Loop vs While Loop': bab-10-perulangan/07-for-while-loops.md
+          - 'Break, Continue, & Pass': bab-10-perulangan/08-break-continue-pass.md
+          - 'Latihan: Membuat ASCII Art dengan Nested Loop': bab-10-perulangan/09-latihan-membuat-ascii-art-dengan-nested-loop.md
+          - 'Latihan: Mencari Duplikasi': bab-10-perulangan/10-latihan-mencari-duplikasi.md
+          - 'else pada for dan Pola Perulangan': bab-10-perulangan/11-else-pada-for-dan-pola-perulangan.md
+      - 'Function':
+          - bab-11-function/index.md
+          - 'Functions': bab-11-function/01-functions.md
+          - 'Parameters vs Arguments': bab-11-function/02-parameters-vs-arguments.md
+          - 'Positional Arguments, Keyword Arguments & Default Parameters': bab-11-function/03-positional-arguments-keyword-arguments-default-parameters.md
+          - 'Return': bab-11-function/04-return.md
+          - 'Functions vs Methods': bab-11-function/05-functions-method.md
+          - 'Docstrings': bab-11-function/06-docstrings.md
+          - 'Clean Code': bab-11-function/07-clean-code.md
+          - 'Args & Kwargs': bab-11-function/08-args-kwargs.md
+          - 'Latihan: Functions': bab-11-function/09-latihan-functions.md
+          - 'Walrus Operator': bab-11-function/10-walrus-operators.md
+          - 'Rekursi': bab-11-function/11-rekursi.md
+      - 'Scope':
+          - bab-12-scope/index.md
+          - 'Scope': bab-12-scope/01-scope.md
+          - 'Scope Rules & LEGB': bab-12-scope/02-scope-rules-legb.md
+          - 'Parameter Scope & Keyword Global': bab-12-scope/03-parameter-scope-keyword-global.md
+          - 'Keyword nonlocal': bab-12-scope/04-keyword-nonlocal.md
+          - 'Pentingnya Scope': bab-12-scope/05-pentingnya-scope.md
+          - 'Closure': bab-12-scope/06-closure.md
+  - 'Object-Oriented Programming':
+      - bab-13-oop/index.md
+      - 'Pengenalan OOP': bab-13-oop/01-apa-itu-oop.md
+      - 'Class & Object': bab-13-oop/02-class-object.md
+      - 'Konsep Dasar & Fitur OOP': bab-13-oop/03-konsep-dasar-oop.md
+      - 'Class Object Attributes &  Instance Attributes': bab-13-oop/04-attribute-instance.md
+      - 'Constructor __init__': bab-13-oop/05-constructor-init.md
+      - 'Class Method dan Static Method': bab-13-oop/06-classmethod-staticmethod.md
+      - 'Encapsulation': bab-13-oop/07-encapsulation.md
+      - 'Abstraction': bab-13-oop/08-abstraction.md
+      - 'Public & Private': bab-13-oop/09-public-private.md
+      - 'Inheritance': bab-13-oop/10-inheritance.md
+      - 'Polymorphism': bab-13-oop/11-polymorphism.md
+      - 'super()': bab-13-oop/12-super.md
+      - 'Object Introspection': bab-13-oop/13-object-introspection.md
+      - 'Dunder Methods': bab-13-oop/14-dunder-method.md
+      - 'Latihan: Extending List': bab-13-oop/15-latihan-extending-list.md
+      - 'Multiple Inheritance': bab-13-oop/16-multiple-inheritance.md
+      - 'Method Resolution Order': bab-13-oop/17-mro.md
+      - 'Type Hints': bab-13-oop/18-type-hints.md
+      - 'Property, Representasi Object, dan Dataclass': bab-13-oop/19-property-representasi-object-dan-dataclass.md
+  - 'Functional Programming':
+      - bab-14-functional-programming/index.md
+      - 'Intro Functional Programming': bab-14-functional-programming/01-intro-functional-programming.md
+      - 'Pure Functions': bab-14-functional-programming/02-pure-functions.md
+      - 'Immutability': bab-14-functional-programming/03-immutability.md
+      - 'First-Class Functions': bab-14-functional-programming/04-first-class-functions.md
+      - 'Higher-Order Functions': bab-14-functional-programming/05-higher-order-functions.md
+      - 'Fungsi map()': bab-14-functional-programming/06-map.md
+      - 'Fungsi filter()': bab-14-functional-programming/07-filter.md
+      - 'Fungsi zip()': bab-14-functional-programming/08-zip.md
+      - 'Fungsi reduce()': bab-14-functional-programming/09-reduce.md
+      - 'Lambda Expressions': bab-14-functional-programming/10-lambda.md
+      - 'Latihan: Lambda Expressions': bab-14-functional-programming/11-latihan-lambda.md
+      - 'List Comprehension': bab-14-functional-programming/12-list-comprehensions.md
+      - 'Set Comprehensions': bab-14-functional-programming/13-set-comprehensions.md
+      - 'Dictionary Comprehensions': bab-14-functional-programming/14-dictionary-comprehensions.md
+      - 'Latihan: Comprehensions': bab-14-functional-programming/15-latihan-comprehensions.md
+      - 'Function Composition': bab-14-functional-programming/16-function-composition.md
+      - 'Mini Project: Data Processing': bab-14-functional-programming/17-latihan-data-processing.md
+      - 'sorted, min, max dengan key': bab-14-functional-programming/18-sorted-min-max-dengan-key.md
+  - 'Decorators':
+      - bab-15-decorators/index.md
+      - 'Konsep Dasar Decorators': bab-15-decorators/01-konsep-dasar-decorators.md
+      - 'Higher-Order Functions': bab-15-decorators/02-hof.md
+      - 'Membuat Custom Decorator': bab-15-decorators/03-membuat-decorator.md
+      - 'Decorator Parameter & Argumen': bab-15-decorators/04-decorator-parameter-argumen.md
+      - 'Performance Decorator': bab-15-decorators/05-performance-decorator.md
+      - 'Latihan: Decorator': bab-15-decorators/06-latihan-decorators.md
+      - 'functools.wraps dan Decorator Berargumen': bab-15-decorators/07-functools-wraps-dan-decorator-berargumen.md
+  - 'Error Handling':
+      - bab-16-error-handling/index.md
+      - 'Error & Exception Handling': bab-16-error-handling/01-error-exception-handling.md
+      - 'Try, Except & Else': bab-16-error-handling/02-try-except-else.md
+      - 'Exception': bab-16-error-handling/03-exception.md
+      - 'Finally': bab-16-error-handling/04-finally.md
+      - 'Raise': bab-16-error-handling/05-raise.md
+      - 'Debugging': bab-16-error-handling/06-debugging.md
+      - 'Custom Exception dan Logging': bab-16-error-handling/07-custom-exception-dan-logging.md
+  - 'Generators':
+      - bab-17-generators/index.md
+      - 'Iterable & Iterator': bab-17-generators/01-iterable-iterator.md
+      - 'Generator': bab-17-generators/02-generator.md
+      - 'Generator Function, yield & next()': bab-17-generators/03-generator-fun-yield-next.md
+      - 'Generator Performance': bab-17-generators/04-generator-performance.md
+      - 'Mekanisme Loop': bab-17-generators/05-mekanisme-loop.md
+      - 'Latihan: Deret Fibonacci': bab-17-generators/06-latihan-fibonacci.md
+      - 'Generator Expression dan yield from': bab-17-generators/07-generator-expression-dan-yield-from.md
+  - 'Modules dan Package':
+      - bab-18-modules/index.md
+      - 'Packages': bab-18-modules/01-packages.md
+      - 'Cara Mengimpor Modul': bab-18-modules/02-import.md
+      - '__name__': bab-18-modules/03-name.md
+      - 'Built-in Modules & Standard Library': bab-18-modules/04-built-in-modules.md
+      - 'Modul sys': bab-18-modules/05-sys.md
+      - 'Latihan: Tebak Angka': bab-18-modules/06-latihan-tebak-angka.md
+      - 'Python Package Index': bab-18-modules/07-python-package-index.md
+      - 'Menginstal External Packages': bab-18-modules/08-install-external-package.md
+      - 'Virtual Environments': bab-18-modules/09-virtual-environments.md
+      - 'Useful Modules Standard Library': bab-18-modules/10-useful-modules.md
+      - 'Menguji Kode dengan unittest': bab-18-modules/11-menguji-kode-dengan-unittest.md
+  - 'File I/O':
+      - bab-19-file-io/index.md
+      - 'Read, Write, Append': bab-19-file-io/01-read-write-append.md
+      - 'File Paths': bab-19-file-io/02-file-path.md
+      - 'File I/O Errors': bab-19-file-io/03-file-io-errors.md
+      - 'Latihan: Translator': bab-19-file-io/04-latihan-translator.md
+      - 'File CSV, JSON, dan Encoding': bab-19-file-io/05-file-csv-json-dan-encoding.md
+  - 'Regular Expressions':
+      - bab-20-regex/index.md
+      - 'Advanced Patterns & Tools': bab-20-regex/01-pattern-tools.md
+      - 'Validasi Email & Latihan Password Checker': bab-20-regex/02-validasi-email-password-checker.md
+      - 'Validator Kata Sandi (Password Checker)': bab-20-regex/03-password-checker.md
+      - 'Quantifier, findall, sub, dan split': bab-20-regex/04-quantifier-findall-sub-dan-split.md
+  - 'Machine Learning':
+      - bab-21-machine-learning/index.md
+      - 'AI, Machine Learning, Deep Learning & Data Science': bab-21-machine-learning/01-ai-ml-dl-ds.md
+      - 'Cara Kerja Machine Learning': bab-21-machine-learning/02-cara-kerja-ml.md
+      - 'Evolusi Pengelolaan Data': bab-21-machine-learning/03-data.md
+      - 'Jenis-jenis Machine Learning': bab-21-machine-learning/04-kategori-ml.md
+      - 'Langkah-Langkah Kerja Machine Learning': bab-21-machine-learning/05-langkah-ml.md
+      - 'Tools Machine Learning': bab-21-machine-learning/06-tools-in-ml.md
+      - 'Eksplor Dataset dengan Pandas': bab-21-machine-learning/07-pandas.md
+      - 'Data Cleaning': bab-21-machine-learning/08-clean-data.md
+      - 'Data Visualization': bab-21-machine-learning/09-data-visualization.md
+      - 'Machine Learning Workflow': bab-21-machine-learning/10-ml-workflow.md
+      - 'Model Training, Prediction & Evaluation': bab-21-machine-learning/11-model-training.md
+      - 'Model Improvement': bab-21-machine-learning/12-model-improvement.md
+      - 'Prediksi Data Baru': bab-21-machine-learning/13-prediksi-data-baru.md
+      - 'Model Persistence': bab-21-machine-learning/14-model-persistence.md
+      - 'Implementasi dengan ImageAI': bab-21-machine-learning/15-implementasi-image-ai.md
+      - 'Penutup Machine Learning': bab-21-machine-learning/16-penutup.md
+      - 'Evaluasi Model, Pipeline, dan Regresi': bab-21-machine-learning/17-evaluasi-model-pipeline-dan-regresi.md
+
+# --- Plugins ----------------------------------------------------------------
+plugins:
+  - search
+
+# --- Markdown extensions (shared) ------------------------------------------
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets:
+      base_path: [examples]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# --- Custom assets (shared) -------------------------------------------------
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  # Vendored, pinned Mermaid 11.17.2 (docs/assets/vendor/mermaid/VERSION.txt).
+  # Material uses this global instead of fetching Mermaid from unpkg.
+  # Keep it BEFORE the MathJax CDN script so a slow CDN cannot delay diagrams.
+  - assets/vendor/mermaid/mermaid.min.js
+  - javascripts/mermaid-config.js
+  - javascripts/mathjax.js
+  # Pinned MathJax; requires network access (CDN). See README for vendoring.
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+# --- Validation: broken links/anchors fail `mkdocs build --strict` ----------
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
